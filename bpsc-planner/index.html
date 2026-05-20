@@ -5,190 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BPSC 73rd CCE 2027 - Study Planner</title>
 <style>
-:root {
-  --primary: #1a237e;
-  --primary-light: #283593;
-  --accent: #ff6f00;
-  --accent2: #00897b;
-  --bg: #f0f2f5;
-  --card: #ffffff;
-  --text: #1a1a2e;
-  --text2: #555;
-  --border: #e0e0e0;
-  --success: #2e7d32;
-  --warning: #f57c00;
-  --prelims: #1565c0;
-  --mains: #6a1b9a;
-  --both: #004d40;
-  --revision: #e65100;
-  --holiday: #c62828;
-  --radius: 12px;
-  --shadow: 0 2px 12px rgba(0,0,0,0.09);
+:root{
+  --primary:#1a237e;--accent:#ff6f00;--teal:#00897b;
+  --bg:#f0f2f5;--card:#fff;--text:#1a1a2e;--text2:#666;
+  --border:#e0e0e0;--radius:12px;--shadow:0 2px 12px rgba(0,0,0,.09);
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
-
-/* HEADER */
-.header {
-  background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #0d47a1 100%);
-  color:#fff; padding:0; position:sticky; top:0; z-index:100;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.25);
-}
-.header-top { display:flex; align-items:center; justify-content:space-between; padding:14px 20px 10px; }
-.header-top h1 { font-size:1.2rem; font-weight:700; letter-spacing:0.5px; }
-.header-top h1 span { color:#ffca28; }
-.streak-badge { display:flex; align-items:center; gap:6px; background:rgba(255,202,40,0.18); border:1.5px solid #ffca28; border-radius:20px; padding:5px 14px; font-weight:700; font-size:1rem; cursor:pointer; }
-.streak-badge .fire { font-size:1.2rem; }
-.countdown { text-align:center; padding:6px 20px 12px; font-size:0.82rem; opacity:0.9; }
-.countdown span { font-weight:700; color:#ffca28; font-size:1rem; }
-
-/* TABS */
-.tabs { display:flex; background:rgba(255,255,255,0.1); }
-.tab-btn { flex:1; padding:10px 4px; font-size:0.8rem; font-weight:600; cursor:pointer; border:none; background:transparent; color:rgba(255,255,255,0.7); transition:all 0.2s; border-bottom:2px solid transparent; }
-.tab-btn.active { color:#fff; border-bottom-color:#ffca28; background:rgba(255,255,255,0.08); }
-.tab-btn:hover { color:#fff; background:rgba(255,255,255,0.06); }
-
-/* MAIN */
-.main { max-width:900px; margin:0 auto; padding:16px 12px 80px; }
-
-/* TAB CONTENT */
-.tab-content { display:none; }
-.tab-content.active { display:block; }
-
-/* CARDS */
-.card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden; }
-.card-header { padding:12px 16px; font-weight:700; font-size:0.95rem; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
-.card-body { padding:14px 16px; }
-
-/* TODAY TAB */
-.date-display { text-align:center; padding:14px; background:linear-gradient(135deg,#e8eaf6,#e3f2fd); border-radius:var(--radius); margin-bottom:14px; }
-.date-display .day { font-size:1.6rem; font-weight:800; color:var(--primary); }
-.date-display .full-date { font-size:0.88rem; color:var(--text2); margin-top:2px; }
-.phase-badge { display:inline-block; padding:3px 12px; border-radius:20px; font-size:0.75rem; font-weight:700; margin-top:6px; }
-
-.subject-block { border:1.5px solid var(--border); border-radius:10px; margin-bottom:12px; overflow:hidden; }
-.subject-block-header { padding:10px 14px; display:flex; align-items:center; gap:10px; font-weight:700; font-size:0.92rem; }
-.subject-icon { font-size:1.3rem; }
-.importance-badge { margin-left:auto; padding:2px 10px; border-radius:12px; font-size:0.7rem; font-weight:700; color:#fff; }
-.badge-prelims { background:var(--prelims); }
-.badge-mains { background:var(--mains); }
-.badge-both { background:var(--both); }
-
-.topic-list { padding:4px 0; }
-.topic-item { display:flex; align-items:flex-start; gap:10px; padding:8px 14px; border-top:1px solid #f5f5f5; transition:background 0.15s; }
-.topic-item:hover { background:#f9f9fc; }
-.topic-item.completed { opacity:0.6; text-decoration:line-through; }
-.topic-item input[type=checkbox] { width:17px; height:17px; cursor:pointer; margin-top:1px; accent-color:var(--accent2); flex-shrink:0; }
-.topic-item label { cursor:pointer; font-size:0.85rem; line-height:1.4; }
-.key-badge { display:inline-block; background:#fff3e0; color:#e65100; border:1px solid #ffcc80; border-radius:4px; font-size:0.65rem; font-weight:700; padding:1px 5px; margin-left:6px; vertical-align:middle; }
-
-/* REVISION / HOLIDAY */
-.revision-card { text-align:center; padding:30px 20px; }
-.revision-card .big-icon { font-size:3rem; margin-bottom:12px; }
-.revision-card h2 { color:var(--revision); font-size:1.3rem; margin-bottom:8px; }
-.revision-card p { color:var(--text2); font-size:0.9rem; line-height:1.6; }
-.holiday-card { text-align:center; padding:30px 20px; }
-.holiday-card .big-icon { font-size:3rem; margin-bottom:12px; }
-.holiday-card h2 { color:var(--holiday); font-size:1.3rem; margin-bottom:8px; }
-
-.mark-day-btn { width:100%; padding:13px; background:linear-gradient(135deg,#00897b,#00695c); color:#fff; border:none; border-radius:var(--radius); font-size:1rem; font-weight:700; cursor:pointer; margin-top:8px; transition:transform 0.15s; }
-.mark-day-btn:hover { transform:translateY(-1px); }
-.mark-day-btn.done { background:linear-gradient(135deg,#2e7d32,#1b5e20); }
-
-/* SCHEDULE TAB */
-.week-grid { display:grid; gap:8px; }
-.week-day { border:1.5px solid var(--border); border-radius:10px; overflow:hidden; }
-.week-day-header { padding:8px 14px; display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.88rem; }
-.week-day-header .day-label { flex:1; }
-.week-day-header .day-date { font-size:0.75rem; color:var(--text2); font-weight:400; }
-.week-day.today .week-day-header { background:linear-gradient(135deg,#e8eaf6,#c5cae9); }
-.week-day.holiday .week-day-header { background:#ffebee; }
-.week-day.revision-day .week-day-header { background:#fff3e0; }
-.week-day-subjects { padding:6px 14px 10px; display:flex; flex-wrap:wrap; gap:6px; }
-.sub-pill { padding:3px 10px; border-radius:12px; font-size:0.73rem; font-weight:600; color:#fff; }
-
-/* SUBJECTS TAB */
-.subjects-grid { display:grid; gap:10px; }
-.subject-card { cursor:pointer; }
-.subject-card-header { padding:12px 16px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border); }
-.subject-card-header .s-icon { font-size:1.5rem; }
-.subject-card-header .s-info { flex:1; }
-.subject-card-header .s-name { font-weight:700; font-size:1rem; }
-.subject-card-header .s-count { font-size:0.78rem; color:var(--text2); }
-.subject-progress-bar { height:6px; background:#e0e0e0; border-radius:3px; margin-top:6px; overflow:hidden; }
-.subject-progress-fill { height:100%; border-radius:3px; transition:width 0.4s; }
-.subject-expand { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
-.subject-expand.open { max-height:9999px; }
-.chapter-block { padding:10px 16px 6px; border-top:1px solid var(--border); }
-.chapter-title { font-weight:700; font-size:0.82rem; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
-.chapter-progress { font-size:0.72rem; color:var(--accent2); font-weight:600; }
-
-/* PROGRESS TAB */
-.progress-overview { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:14px; }
-.stat-card { text-align:center; padding:16px 10px; }
-.stat-card .stat-num { font-size:2rem; font-weight:800; color:var(--primary); }
-.stat-card .stat-label { font-size:0.78rem; color:var(--text2); margin-top:4px; }
-
-.overall-ring { display:flex; justify-content:center; padding:20px 0; }
-.ring-container { position:relative; width:130px; height:130px; }
-.ring-svg { transform:rotate(-90deg); }
-.ring-bg { fill:none; stroke:#e0e0e0; stroke-width:12; }
-.ring-fill { fill:none; stroke:var(--accent2); stroke-width:12; stroke-linecap:round; transition:stroke-dashoffset 0.8s; }
-.ring-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
-.ring-text .pct { font-size:1.5rem; font-weight:800; color:var(--primary); }
-.ring-text .pct-label { font-size:0.72rem; color:var(--text2); }
-
-.subject-prog-list { display:grid; gap:8px; }
-.sprow { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f5f5f5; }
-.sprow:last-child { border:none; }
-.sprow .sp-icon { font-size:1.2rem; width:28px; text-align:center; }
-.sprow .sp-name { flex:1; font-size:0.88rem; font-weight:600; }
-.sprow .sp-pct { font-size:0.8rem; font-weight:700; color:var(--accent2); width:38px; text-align:right; }
-.sprow .sp-bar { width:100px; height:8px; background:#e0e0e0; border-radius:4px; overflow:hidden; }
-.sprow .sp-bar-fill { height:100%; border-radius:4px; transition:width 0.4s; }
-
-/* STREAK CALENDAR */
-.streak-calendar { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; padding:10px 0; }
-.streak-day-cell { aspect-ratio:1; border-radius:3px; background:#e0e0e0; transition:background 0.2s; }
-.streak-day-cell.studied { background:var(--accent2); }
-.streak-day-cell.today-cell { background:var(--accent); }
-.streak-calendar-labels { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; font-size:0.65rem; color:var(--text2); margin-bottom:4px; font-weight:600; }
-
-/* IMPORTANCE LEGEND */
-.legend { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center; justify-content:center; }
-.legend-item { display:flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:600; }
-.legend-dot { width:12px; height:12px; border-radius:50%; }
-
-/* MISC */
-.alert { padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:0.85rem; font-weight:600; }
-.alert-info { background:#e3f2fd; color:#0d47a1; border:1px solid #90caf9; }
-.alert-success { background:#e8f5e9; color:#1b5e20; border:1px solid #a5d6a7; }
-.section-title { font-size:1rem; font-weight:800; color:var(--primary); margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid var(--primary); }
-.empty-state { text-align:center; padding:30px; color:var(--text2); }
-.empty-state .big { font-size:2.5rem; }
-
-/* RESPONSIVE */
-@media(max-width:600px){
-  .progress-overview { grid-template-columns:1fr 1fr; }
-  .sprow .sp-bar { width:60px; }
-  .header-top h1 { font-size:1rem; }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.header{background:linear-gradient(135deg,#1a237e,#283593,#0d47a1);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.25)}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.header-top h1{font-size:1.1rem;font-weight:700;line-height:1.4}
+.header-top h1 span{color:#ffca28}
+.streak-badge{display:flex;align-items:center;gap:5px;background:rgba(255,202,40,.18);border:1.5px solid #ffca28;border-radius:20px;padding:5px 12px;font-weight:700;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.countdown{text-align:center;padding:4px 16px 10px;font-size:.8rem;opacity:.9}
+.countdown b{color:#ffca28}
+.tabs{display:flex;background:rgba(255,255,255,.1)}
+.tab-btn{flex:1;padding:10px 4px;font-size:.78rem;font-weight:600;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.7);border-bottom:2px solid transparent;transition:.2s}
+.tab-btn.active{color:#fff;border-bottom-color:#ffca28;background:rgba(255,255,255,.08)}
+.main{max-width:900px;margin:0 auto;padding:14px 12px 80px}
+.tab-content{display:none}.tab-content.active{display:block}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.card-header{padding:11px 15px;font-weight:700;font-size:.93rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-body{padding:13px 15px}
+/* TODAY */
+.date-box{text-align:center;padding:14px;background:linear-gradient(135deg,#e8eaf6,#e3f2fd);border-radius:var(--radius);margin-bottom:12px}
+.date-box .dayname{font-size:1.5rem;font-weight:800;color:var(--primary)}
+.date-box .fulldate{font-size:.85rem;color:var(--text2);margin-top:3px}
+.phase-pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.72rem;font-weight:700;margin-top:7px;border:1.5px solid}
+.subj-block{border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.subj-head{padding:10px 13px;display:flex;align-items:center;gap:9px;font-weight:700;font-size:.9rem}
+.subj-head .ico{font-size:1.25rem}
+.subj-meta{flex:1}
+.subj-meta small{display:block;font-size:.7rem;font-weight:400;color:#888;margin-top:1px}
+.ibadge{padding:2px 9px;border-radius:12px;font-size:.68rem;font-weight:700;color:#fff;white-space:nowrap}
+.ibadge.p{background:#1565c0}.ibadge.m{background:#6a1b9a}.ibadge.pm{background:#004d40}
+.topic-row{display:flex;align-items:flex-start;gap:9px;padding:8px 13px;border-top:1px solid #f5f5f5;transition:background .15s}
+.topic-row:hover{background:#f9f9fc}
+.topic-row.done{opacity:.55;text-decoration:line-through}
+.topic-row input{width:16px;height:16px;cursor:pointer;margin-top:2px;accent-color:var(--teal);flex-shrink:0}
+.topic-row label{cursor:pointer;font-size:.83rem;line-height:1.45}
+.keytag{display:inline-block;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:3px;font-size:.62rem;font-weight:700;padding:1px 4px;margin-left:5px;vertical-align:middle}
+.btn-main{width:100%;padding:13px;background:linear-gradient(135deg,#00897b,#00695c);color:#fff;border:none;border-radius:var(--radius);font-size:1rem;font-weight:700;cursor:pointer;margin-top:8px;transition:transform .15s}
+.btn-main:hover{transform:translateY(-1px)}
+.btn-main.done-btn{background:linear-gradient(135deg,#2e7d32,#1b5e20)}
+.info-box{padding:9px 13px;border-radius:8px;margin-bottom:11px;font-size:.83rem;font-weight:600;background:#e3f2fd;color:#0d47a1;border:1px solid #90caf9}
+.center-box{text-align:center;padding:28px 16px}
+.center-box .big-ico{font-size:2.8rem;margin-bottom:10px}
+.center-box h2{font-size:1.2rem;margin-bottom:8px}
+.center-box p{color:var(--text2);font-size:.88rem;line-height:1.6}
+/* SCHEDULE */
+.week-day{border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.week-day-header{padding:8px 13px;display:flex;align-items:center;gap:8px;font-size:.87rem}
+.week-day.is-today .week-day-header{background:linear-gradient(135deg,#e8eaf6,#c5cae9)}
+.week-day.is-holiday .week-day-header{background:#ffebee}
+.week-day.is-rev .week-day-header{background:#fff3e0}
+.week-day-subs{padding:7px 13px 10px;display:flex;flex-wrap:wrap;gap:5px}
+.spill{padding:3px 9px;border-radius:11px;font-size:.7rem;font-weight:600;color:#fff}
+.phase-grid{display:grid;gap:9px;margin-bottom:12px}
+.phase-item{padding:10px;border-radius:8px;border-left:4px solid}
+/* SUBJECTS */
+.subj-card{cursor:default}
+.subj-card-head{padding:12px 15px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.s-ico{font-size:1.45rem}
+.s-info{flex:1}
+.s-name{font-weight:700;font-size:.97rem}
+.s-count{font-size:.75rem;color:var(--text2)}
+.s-bar{height:6px;background:#e0e0e0;border-radius:3px;margin-top:5px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;transition:width .4s}
+.s-expand{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.s-expand.open{max-height:9999px}
+.ch-block{padding:9px 15px 5px;border-top:1px solid var(--border)}
+.ch-title{font-weight:700;font-size:.79rem;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.ch-prog{font-size:.7rem;color:var(--teal);font-weight:600}
+/* PROGRESS */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.stat-card{text-align:center;padding:15px 8px}
+.stat-num{font-size:1.9rem;font-weight:800;color:var(--primary)}
+.stat-label{font-size:.76rem;color:var(--text2);margin-top:3px}
+.ring-wrap{display:flex;justify-content:center;padding:16px 0;align-items:center;gap:20px;flex-wrap:wrap}
+.ring-cont{position:relative;width:120px;height:120px;flex-shrink:0}
+.ring-svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#e0e0e0;stroke-width:11}
+.ring-fill{fill:none;stroke:var(--teal);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .8s}
+.ring-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-pct{font-size:1.45rem;font-weight:800;color:var(--primary)}
+.ring-lbl{font-size:.69rem;color:var(--text2)}
+.sp-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #f5f5f5}
+.sp-row:last-child{border:none}
+.sp-ico{font-size:1.1rem;width:26px;text-align:center}
+.sp-name{flex:1;font-size:.85rem;font-weight:600}
+.sp-bar{width:90px;height:7px;background:#e0e0e0;border-radius:4px;overflow:hidden;flex-shrink:0}
+.sp-bar-fill{height:100%;border-radius:4px;transition:width .4s}
+.sp-pct{font-size:.78rem;font-weight:700;color:var(--teal);width:34px;text-align:right}
+.heatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:6px 0}
+.heatmap-labels{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:.62rem;color:var(--text2);font-weight:600;margin-bottom:3px}
+.hcell{aspect-ratio:1;border-radius:3px;background:#e0e0e0}
+.hcell.studied{background:var(--teal)}
+.hcell.today-cell{background:var(--accent)}
+.milestone-row{display:flex;align-items:center;gap:9px;padding:8px;border-radius:8px;margin-bottom:5px}
+.milestone-row.unlocked{background:#e8f5e9}
+.milestone-row.locked{background:#f5f5f5}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;justify-content:center;align-items:center}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600}
+.ldot{width:11px;height:11px;border-radius:50%}
+.week-table{width:100%;border-collapse:collapse;font-size:.81rem}
+.week-table th{background:#e8eaf6;font-weight:700;padding:7px 9px;border:1px solid #ddd;text-align:left}
+.week-table td{padding:7px 9px;border:1px solid #ddd}
+.week-table tr:nth-child(even) td{background:#fafafa}
+@media(max-width:500px){.stat-grid{grid-template-columns:1fr 1fr}.sp-bar{width:55px}}
 </style>
 </head>
 <body>
 
 <div class="header">
   <div class="header-top">
-    <h1>BPSC <span>73rd CCE</span> 2027<br><small style="font-weight:400;font-size:0.72rem;opacity:0.8">Study Planner — Prelims & Mains</small></h1>
+    <h1>BPSC <span>73rd CCE</span> 2027<br><small style="font-weight:400;font-size:.68rem;opacity:.8">Complete Study Planner — Prelims &amp; Mains</small></h1>
     <div class="streak-badge" onclick="showTab('progress')">
-      <span class="fire">🔥</span>
+      <span>🔥</span>
       <span id="streakCount">0</span>
-      <span style="font-size:0.72rem;font-weight:400">day streak</span>
+      <span style="font-size:.68rem;font-weight:400">streak</span>
     </div>
   </div>
-  <div class="countdown">
-    📅 Prelims Target: <span id="daysLeft">--</span> days left &nbsp;|&nbsp; 🎯 Exam: <span>Sep 28, 2027</span>
-  </div>
+  <div class="countdown">📅 Days to Prelims: <b id="daysLeft">--</b> &nbsp;|&nbsp; 🎯 Target: <b>Sep 28, 2027</b></div>
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('today')">📅 Today</button>
     <button class="tab-btn" onclick="showTab('schedule')">🗓 Schedule</button>
@@ -198,1094 +136,954 @@ body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text
 </div>
 
 <div class="main">
-  <!-- TODAY TAB -->
-  <div class="tab-content active" id="tab-today">
-    <div class="legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#1565c0"></div> Prelims Only</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#6a1b9a"></div> Mains Only</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#004d40"></div> Prelims+Mains</div>
-      <div class="legend-item"><span style="background:#fff3e0;color:#e65100;padding:1px 5px;border-radius:4px;font-size:0.72rem;border:1px solid #ffcc80">KEY</span> High Priority</div>
-    </div>
-    <div id="today-content"></div>
-  </div>
-
-  <!-- SCHEDULE TAB -->
-  <div class="tab-content" id="tab-schedule">
-    <div class="section-title">📆 This Week's Study Plan</div>
-    <div id="schedule-content"></div>
-    <br>
-    <div class="section-title">📋 Study Phases Overview</div>
-    <div class="card">
-      <div class="card-body">
-        <div style="display:grid;gap:10px;">
-          <div style="padding:10px;background:#e8eaf6;border-radius:8px;border-left:4px solid #1a237e">
-            <strong>🌱 Phase 1: Foundation</strong> (Jun–Sep 2026, 4 months)<br>
-            <span style="font-size:0.82rem;color:#555">First complete pass through all subjects. 4 new topics/subject/session. Build base knowledge.</span>
-          </div>
-          <div style="padding:10px;background:#e8f5e9;border-radius:8px;border-left:4px solid #2e7d32">
-            <strong>📖 Phase 2: Deep Study</strong> (Oct 2026–Feb 2027, 5 months)<br>
-            <span style="font-size:0.82rem;color:#555">Detailed study with notes. 3 topics/session. Focus on Bihar Special & Polity. PYQ practice.</span>
-          </div>
-          <div style="padding:10px;background:#fff3e0;border-radius:8px;border-left:4px solid #e65100">
-            <strong>🔄 Phase 3: Revision</strong> (Mar–Jun 2027, 4 months)<br>
-            <span style="font-size:0.82rem;color:#555">Rapid revision of all topics. 5 topics/session. Weekly mock tests. Identify weak areas.</span>
-          </div>
-          <div style="padding:10px;background:#fce4ec;border-radius:8px;border-left:4px solid #c62828">
-            <strong>🎯 Phase 4: Final Push</strong> (Jul–Sep 2027, 3 months)<br>
-            <span style="font-size:0.82rem;color:#555">Daily mock tests, current affairs intensive, final revision sprints. Exam-ready mode.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">📅 Weekly Rotation Pattern</div>
-      <div class="card-body">
-        <table style="width:100%;border-collapse:collapse;font-size:0.83rem;">
-          <tr style="background:#e8eaf6;font-weight:700;">
-            <td style="padding:7px 10px;border:1px solid #ddd">Day</td>
-            <td style="padding:7px 10px;border:1px solid #ddd">Subject 1</td>
-            <td style="padding:7px 10px;border:1px solid #ddd">Subject 2</td>
-            <td style="padding:7px 10px;border:1px solid #ddd">Subject 3</td>
-          </tr>
-          <tr><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">Monday</td><td style="padding:7px 10px;border:1px solid #ddd">🏛️ History</td><td style="padding:7px 10px;border:1px solid #ddd">🗺️ Geography</td><td style="padding:7px 10px;border:1px solid #ddd">⚖️ Polity</td></tr>
-          <tr style="background:#fafafa"><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">Tuesday</td><td style="padding:7px 10px;border:1px solid #ddd">💰 Economy</td><td style="padding:7px 10px;border:1px solid #ddd">🔬 Science</td><td style="padding:7px 10px;border:1px solid #ddd">🌾 Bihar Special</td></tr>
-          <tr><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">Wednesday</td><td style="padding:7px 10px;border:1px solid #ddd">🌿 Environment</td><td style="padding:7px 10px;border:1px solid #ddd">📝 Hindi</td><td style="padding:7px 10px;border:1px solid #ddd">📰 Current Affairs</td></tr>
-          <tr style="background:#fafafa"><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">Thursday</td><td style="padding:7px 10px;border:1px solid #ddd">🏛️ History</td><td style="padding:7px 10px;border:1px solid #ddd">💰 Economy</td><td style="padding:7px 10px;border:1px solid #ddd">🌾 Bihar Special</td></tr>
-          <tr><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">Friday</td><td style="padding:7px 10px;border:1px solid #ddd">🗺️ Geography</td><td style="padding:7px 10px;border:1px solid #ddd">⚖️ Polity</td><td style="padding:7px 10px;border:1px solid #ddd">🔬 Science</td></tr>
-          <tr style="background:#fff3e0"><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">Saturday</td><td colspan="3" style="padding:7px 10px;border:1px solid #ddd;color:#e65100;font-weight:600">🔄 Revision Day — Revise all topics from the week</td></tr>
-          <tr style="background:#ffebee"><td style="padding:7px 10px;border:1px solid #ddd;font-weight:600">Sunday</td><td colspan="3" style="padding:7px 10px;border:1px solid #ddd;color:#c62828;font-weight:600">🏖️ Rest Day — Recharge for the week ahead</td></tr>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- SUBJECTS TAB -->
-  <div class="tab-content" id="tab-subjects">
-    <div class="alert alert-info">📌 Click any subject to expand chapters & topics. Check ✅ topics as you complete them.</div>
-    <div id="subjects-content"></div>
-  </div>
-
-  <!-- PROGRESS TAB -->
-  <div class="tab-content" id="tab-progress">
-    <div id="progress-content"></div>
-  </div>
+  <div class="tab-content active" id="tab-today"><div id="today-content"></div></div>
+  <div class="tab-content" id="tab-schedule"><div id="schedule-content"></div></div>
+  <div class="tab-content" id="tab-subjects"><div id="subjects-content"></div></div>
+  <div class="tab-content" id="tab-progress"><div id="progress-content"></div></div>
 </div>
 
 <script>
-// ===================== SYLLABUS DATA =====================
+// ── SYLLABUS DATA ────────────────────────────────────────────────────────────
+var S = {
+ history:{name:"History",ico:"🏛️",col:"#c62828",bg:"#ffebee",p:true,m:true,chapters:[
+  {name:"Ancient India",topics:[
+   {id:"h01",n:"Prehistoric Age — Stone Age, Neolithic, Chalcolithic",k:true},
+   {id:"h02",n:"Indus Valley / Harappan Civilization",k:true},
+   {id:"h03",n:"Early Vedic Period — Rigveda, Society & Economy",k:true},
+   {id:"h04",n:"Later Vedic Period — Brahmanas, Upanishads",k:true},
+   {id:"h05",n:"Jainism — Mahavira, 24 Tirthankaras, Core Beliefs",k:false},
+   {id:"h06",n:"Buddhism — Gautam Buddha, 8-Fold Path, Buddhist Councils",k:true},
+   {id:"h07",n:"16 Mahajanapadas & Rise of Magadha",k:true},
+   {id:"h08",n:"Nanda Dynasty & Alexander's Invasion of India",k:false},
+   {id:"h09",n:"Maurya Empire — Chandragupta, Bindusara, Arthashastra",k:true},
+   {id:"h10",n:"Ashoka — Dhamma, Rock Edicts, Buddhist Missions",k:true},
+   {id:"h11",n:"Post-Maurya — Sungas, Kanvas, Satavahanas, Kushanas",k:false},
+   {id:"h12",n:"Gupta Empire — Golden Age: Art, Science, Administration",k:true},
+   {id:"h13",n:"Harsha & Post-Gupta Period",k:false},
+   {id:"h14",n:"South Indian Kingdoms — Pallavas, Chalukyas, Rashtrakutas",k:true},
+   {id:"h15",n:"Chola Empire — Administration, Navy, Literature",k:true},
+   {id:"h16",n:"Ancient Art, Architecture & Literature",k:true}
+  ]},
+  {name:"Medieval India",topics:[
+   {id:"h17",n:"Arab, Mahmud Ghazni & Muhammad Ghori Invasions",k:true},
+   {id:"h18",n:"Delhi Sultanate — Slave (Mamluk) Dynasty",k:true},
+   {id:"h19",n:"Khilji Dynasty — Alauddin's Market & Military Reforms",k:true},
+   {id:"h20",n:"Tughlaq Dynasty — Muhammad Bin Tughlaq, Firuz Shah",k:true},
+   {id:"h21",n:"Sayyid & Lodi Dynasty — Decline of Delhi Sultanate",k:false},
+   {id:"h22",n:"Vijayanagara Empire — Krishnadeva Raya",k:true},
+   {id:"h23",n:"Bahmani & Deccan Sultanates",k:false},
+   {id:"h24",n:"Mughal Empire — Babur (Panipat 1526), Humayun",k:true},
+   {id:"h25",n:"Akbar — Din-i-Ilahi, Mansabdari, Sulh-i-Kul",k:true},
+   {id:"h26",n:"Jahangir & Shah Jahan — Architecture, Culture",k:true},
+   {id:"h27",n:"Aurangzeb — Religious Policy, Deccan Campaign, Decline",k:true},
+   {id:"h28",n:"Maratha Empire — Shivaji's Administration & Guerrilla",k:true},
+   {id:"h29",n:"Bhakti Movement — Kabir, Mirabai, Tukaram, Chaitanya",k:true},
+   {id:"h30",n:"Sufi Movement — Chishti, Suhrawardi, Qadiri Orders",k:false},
+   {id:"h31",n:"Medieval Art & Architecture — Temples, Mosques, Miniature",k:true}
+  ]},
+  {name:"Modern India & Freedom Movement",topics:[
+   {id:"h32",n:"European Arrival — Portuguese, Dutch, French, British EIC",k:true},
+   {id:"h33",n:"British Conquest — Plassey 1757, Buxar 1764, Subsidiary Alliance",k:true},
+   {id:"h34",n:"British Administration — Revenue Systems, Civil & Criminal Laws",k:true},
+   {id:"h35",n:"Economic Drain Theory — Dadabhai Naoroji, Deindustrialization",k:true},
+   {id:"h36",n:"Social & Religious Reforms — Brahmo Samaj, Arya Samaj, Ramakrishna",k:true},
+   {id:"h37",n:"Revolt of 1857 — Causes, Centers (Mangal Pandey, Rani Laxmibai), Significance",k:true},
+   {id:"h38",n:"Indian National Congress — Formation 1885, Moderates vs Extremists",k:true},
+   {id:"h39",n:"Partition of Bengal 1905 & Swadeshi Movement",k:true},
+   {id:"h40",n:"Revolutionary Movements — Bhagat Singh, Azad, Subhash Bose",k:true},
+   {id:"h41",n:"Gandhi — South Africa, Champaran & Kheda Satyagraha",k:true},
+   {id:"h42",n:"Non-Cooperation Movement 1920–22",k:true},
+   {id:"h43",n:"Civil Disobedience & Salt March (Dandi March) 1930",k:true},
+   {id:"h44",n:"Quit India Movement 1942 — 'Do or Die'",k:true},
+   {id:"h45",n:"Subhash Chandra Bose — INA & Azad Hind Fauj",k:true},
+   {id:"h46",n:"Cabinet Mission, Mountbatten Plan & Independence/Partition 1947",k:true}
+  ]},
+  {name:"World History",topics:[
+   {id:"h47",n:"Renaissance & Reformation in Europe",k:false},
+   {id:"h48",n:"American War of Independence 1776",k:false},
+   {id:"h49",n:"French Revolution 1789 & Rise of Napoleon",k:true},
+   {id:"h50",n:"Industrial Revolution — Impact on Society & Economy",k:true},
+   {id:"h51",n:"World War I — Causes, Events, Treaty of Versailles",k:true},
+   {id:"h52",n:"Russian Revolution 1917 — Bolsheviks, Lenin, Stalin",k:true},
+   {id:"h53",n:"Rise of Fascism (Italy) & Nazism (Germany) — Hitler, Mussolini",k:true},
+   {id:"h54",n:"World War II — Causes, Events, Atomic Bomb, UN Formation",k:true},
+   {id:"h55",n:"Cold War — USA vs USSR, Non-Aligned Movement",k:true},
+   {id:"h56",n:"Decolonization & New World Order",k:false}
+  ]}
+ ]},
 
-const SUBJECTS = {
-  history: {
-    name: "History", emoji: "🏛️", color: "#c62828", bg: "#ffebee",
-    prelims: true, mains: true,
-    chapters: [
-      { name: "Ancient India", topics: [
-        { id:"h01", n:"Prehistoric Age — Stone Age, Neolithic, Chalcolithic", key:true },
-        { id:"h02", n:"Indus Valley / Harappan Civilization", key:true },
-        { id:"h03", n:"Early Vedic Period — Rigveda, Society & Economy", key:true },
-        { id:"h04", n:"Later Vedic Period — Brahmanas, Upanishads, Society", key:true },
-        { id:"h05", n:"Jainism — Mahavira, 24 Tirthankaras, Core Beliefs", key:false },
-        { id:"h06", n:"Buddhism — Gautam Buddha, 8-Fold Path, Councils", key:true },
-        { id:"h07", n:"16 Mahajanapadas & Rise of Magadha", key:true },
-        { id:"h08", n:"Nanda Dynasty & Alexander's Invasion", key:false },
-        { id:"h09", n:"Maurya Empire — Chandragupta, Bindusara, Arthashastra", key:true },
-        { id:"h10", n:"Ashoka — Dhamma, Rock Edicts, Buddhist Missions", key:true },
-        { id:"h11", n:"Post-Maurya — Sungas, Kanvas, Satavahanas, Kushanas", key:false },
-        { id:"h12", n:"Gupta Empire — Golden Age: Art, Science, Administration", key:true },
-        { id:"h13", n:"Harsha & Post-Gupta Period", key:false },
-        { id:"h14", n:"South Indian Kingdoms — Pallavas, Chalukyas, Rashtrakutas", key:true },
-        { id:"h15", n:"Chola Empire — Administration, Navy, Literature", key:true },
-        { id:"h16", n:"Ancient Art, Architecture & Literature", key:true }
-      ]},
-      { name: "Medieval India", topics: [
-        { id:"h17", n:"Arab, Mahmud Ghazni & Ghori Invasions", key:true },
-        { id:"h18", n:"Delhi Sultanate — Slave (Mamluk) Dynasty", key:true },
-        { id:"h19", n:"Khilji Dynasty — Alauddin's Market Reforms", key:true },
-        { id:"h20", n:"Tughlaq Dynasty — Muhammad Bin Tughlaq, Firuz Shah", key:true },
-        { id:"h21", n:"Sayyid & Lodi Dynasty — Decline of Delhi Sultanate", key:false },
-        { id:"h22", n:"Vijayanagara Empire — Krishnadeva Raya", key:true },
-        { id:"h23", n:"Bahmani & Deccan Sultanates", key:false },
-        { id:"h24", n:"Mughal Empire — Babur (Panipat), Humayun", key:true },
-        { id:"h25", n:"Akbar — Din-i-Ilahi, Mansabdari, Administration", key:true },
-        { id:"h26", n:"Jahangir, Shah Jahan — Architecture, Culture", key:true },
-        { id:"h27", n:"Aurangzeb — Religious Policy, Deccan Campaign, Decline", key:true },
-        { id:"h28", n:"Maratha Empire — Shivaji's Administration & Guerrilla Warfare", key:true },
-        { id:"h29", n:"Bhakti Movement — Kabir, Mirabai, Tukaram, Chaitanya", key:true },
-        { id:"h30", n:"Sufi Movement — Chishti, Suhrawardi Orders", key:false },
-        { id:"h31", n:"Medieval Art & Architecture — Temples, Mosques, Painting", key:true }
-      ]},
-      { name: "Modern India & Freedom Movement", topics: [
-        { id:"h32", n:"European Arrival — Portuguese, Dutch, French, British EIC", key:true },
-        { id:"h33", n:"British Conquest — Plassey 1757, Buxar 1764", key:true },
-        { id:"h34", n:"British Administration — Land Revenue, Civil & Criminal Laws", key:true },
-        { id:"h35", n:"Economic Drain Theory — Dadabhai Naoroji, Deindustrialization", key:true },
-        { id:"h36", n:"Social & Religious Reforms — Brahmo Samaj, Arya Samaj", key:true },
-        { id:"h37", n:"Revolt of 1857 — Causes, Centers (Mangal Pandey, Rani Laxmibai), Significance", key:true },
-        { id:"h38", n:"Indian National Congress — Formation 1885, Moderates vs Extremists", key:true },
-        { id:"h39", n:"Partition of Bengal 1905 & Swadeshi Movement", key:true },
-        { id:"h40", n:"Revolutionary Movements — Bhagat Singh, Chandrashekhar Azad, Bose", key:true },
-        { id:"h41", n:"Gandhi — South Africa, Champaran & Kheda Satyagraha", key:true },
-        { id:"h42", n:"Non-Cooperation Movement 1920–22", key:true },
-        { id:"h43", n:"Civil Disobedience & Salt March 1930", key:true },
-        { id:"h44", n:"Quit India Movement 1942 — 'Do or Die'", key:true },
-        { id:"h45", n:"Subhash Chandra Bose — INA & Azad Hind Fauj", key:true },
-        { id:"h46", n:"Cabinet Mission, Mountbatten Plan & Independence/Partition 1947", key:true }
-      ]},
-      { name: "World History", topics: [
-        { id:"h47", n:"Renaissance & Reformation in Europe", key:false },
-        { id:"h48", n:"American War of Independence 1776", key:false },
-        { id:"h49", n:"French Revolution 1789 & Rise of Napoleon", key:true },
-        { id:"h50", n:"Industrial Revolution — Impact on Society & Economy", key:true },
-        { id:"h51", n:"World War I — Causes, Events, Treaty of Versailles", key:true },
-        { id:"h52", n:"Russian Revolution 1917 — Bolsheviks, Lenin, Stalin", key:true },
-        { id:"h53", n:"Rise of Fascism (Italy) & Nazism (Germany)", key:true },
-        { id:"h54", n:"World War II — Causes, Events, Atomic Bomb, UN Formation", key:true },
-        { id:"h55", n:"Cold War — USA vs USSR, Non-Aligned Movement", key:true },
-        { id:"h56", n:"Decolonization & New World Order", key:false }
-      ]}
-    ]
-  },
+ geography:{name:"Geography",ico:"🗺️",col:"#1565c0",bg:"#e3f2fd",p:true,m:true,chapters:[
+  {name:"Physical Geography",topics:[
+   {id:"g01",n:"Solar System — Earth's Position, Interior Structure (Crust, Mantle, Core)",k:true},
+   {id:"g02",n:"Latitude, Longitude & Time Zones — IST (GMT+5:30), Date Line",k:true},
+   {id:"g03",n:"Earth Movements — Rotation (Day/Night), Revolution (Seasons, Equinox)",k:true},
+   {id:"g04",n:"Atmosphere — Layers (Troposphere to Exosphere), Composition, Pressure Belts",k:true},
+   {id:"g05",n:"Monsoon System — Formation, Types, Indian Southwest & Northeast Monsoon",k:true},
+   {id:"g06",n:"Ocean Currents (Warm/Cold), Tides & Marine Geography",k:false},
+   {id:"g07",n:"Rocks & Minerals — Igneous, Sedimentary, Metamorphic Types",k:true},
+   {id:"g08",n:"Earthquakes — Types, Richter Scale, Seismic Zones; Volcanoes",k:true},
+   {id:"g09",n:"Landforms — Mountains, Plateaus, Plains, Valleys, Deltas",k:true},
+   {id:"g10",n:"Drainage Patterns & River Systems — Dendritic, Trellis, Radial",k:true}
+  ]},
+  {name:"India — Physical Features",topics:[
+   {id:"g11",n:"Himalayas — Greater, Lesser, Outer Himalayas & Trans-Himalaya",k:true},
+   {id:"g12",n:"Northern Plains — Formation, Types: Bhangar, Khadar, Terai",k:true},
+   {id:"g13",n:"Peninsular Plateau — Deccan Plateau, Western & Eastern Ghats",k:true},
+   {id:"g14",n:"Coastal Plains — East vs West Coast Differences",k:true},
+   {id:"g15",n:"Island Groups — Andaman & Nicobar, Lakshadweep",k:false},
+   {id:"g16",n:"Himalayan Rivers — Ganga System, Brahmaputra, Indus & Tributaries",k:true},
+   {id:"g17",n:"Peninsular Rivers — Godavari, Krishna, Cauvery, Narmada, Tapti",k:true},
+   {id:"g18",n:"Lakes in India — Types & Important Lakes (Dal, Wular, Chilika, Loktak)",k:false},
+   {id:"g19",n:"Climate of India — Tropical Monsoon, Factors (Himalaya, ITCZ), Types",k:true},
+   {id:"g20",n:"Natural Vegetation — Tropical, Deciduous, Alpine, Thorn, Mangrove",k:true},
+   {id:"g21",n:"Soil Types — Alluvial, Black (Regur), Red, Laterite, Desert, Saline",k:true},
+   {id:"g22",n:"Mineral Distribution — Iron, Coal, Bauxite, Mica, Petroleum, Natural Gas",k:true}
+  ]},
+  {name:"India — Economic Geography",topics:[
+   {id:"g23",n:"Agriculture — Kharif, Rabi, Zaid Crops & Major Crops State-wise",k:true},
+   {id:"g24",n:"Irrigation Types — Canal, Well, Tank, Drip, Sprinkler",k:true},
+   {id:"g25",n:"Major Dams & River Valley Projects — Bhakra, Hirakud, Nagarjunasagar",k:true},
+   {id:"g26",n:"Major Industries — Iron & Steel, Textile, Chemicals, Petrochemicals",k:true},
+   {id:"g27",n:"Energy Resources — Thermal, Hydro, Nuclear, Solar, Wind, Tidal",k:true},
+   {id:"g28",n:"Transport — Roadways (NH), Railways (Zones), Waterways, Airways",k:true},
+   {id:"g29",n:"Major Ports & Shipping Lanes",k:false},
+   {id:"g30",n:"Population Geography — Census 2011: Density, Literacy, Sex Ratio",k:true},
+   {id:"g31",n:"Urbanization in India — Smart Cities, Slums, Metropolitan Areas",k:false},
+   {id:"g32",n:"Economic Regions & Regional Planning in India",k:false}
+  ]},
+  {name:"Bihar Geography",topics:[
+   {id:"g33",n:"Bihar — Location, Area, Boundaries & 38 Districts / 9 Divisions",k:true},
+   {id:"g34",n:"Physical Divisions — Terai, Gangetic Plains, Chota Nagpur Extension",k:true},
+   {id:"g35",n:"Rivers of Bihar — Ganga, Gandak, Kosi, Bagmati, Sone, Punpun, Falgu",k:true},
+   {id:"g36",n:"Climate of Bihar — Monsoon Impact, Floods (Kosi), Drought",k:true},
+   {id:"g37",n:"Agriculture in Bihar — Rice, Wheat, Maize, Sugarcane, Litchi, Makhana",k:true},
+   {id:"g38",n:"Minerals & Industries in Bihar — Limited Mineral Base",k:true},
+   {id:"g39",n:"Natural Vegetation & Wildlife Sanctuaries — Valmiki Tiger Reserve",k:false},
+   {id:"g40",n:"Major Cities & Transport Network of Bihar",k:true},
+   {id:"g41",n:"Soil Types in Bihar — Alluvial Variations",k:false},
+   {id:"g42",n:"Tourism Sites — Bodhgaya, Nalanda, Rajgir, Vaishali, Pawapuri",k:true}
+  ]},
+  {name:"World Geography",topics:[
+   {id:"g43",n:"World's Continents & Oceans — Key Facts & Boundaries",k:true},
+   {id:"g44",n:"Major Mountain Ranges — Andes, Alps, Rockies, Ural, Himalayas",k:false},
+   {id:"g45",n:"Major Rivers of World — Amazon, Nile, Mississippi, Yangtze",k:true},
+   {id:"g46",n:"Desert Regions — Sahara, Gobi, Atacama, Arabian, Thar",k:false},
+   {id:"g47",n:"Climate Zones — Equatorial, Tropical, Mediterranean, Temperate, Polar",k:true},
+   {id:"g48",n:"SAARC Countries — Geography & India's Relations",k:true},
+   {id:"g49",n:"World Economic Geography — Major Resources, Industries, Trade Routes",k:false},
+   {id:"g50",n:"International Boundaries & Disputed Territories",k:true}
+  ]}
+ ]},
 
-  geography: {
-    name: "Geography", emoji: "🗺️", color: "#1565c0", bg: "#e3f2fd",
-    prelims: true, mains: true,
-    chapters: [
-      { name: "Physical Geography", topics: [
-        { id:"g01", n:"Solar System — Earth's Position, Interior Structure", key:true },
-        { id:"g02", n:"Latitude, Longitude & Time Zones — IST, GMT", key:true },
-        { id:"g03", n:"Earth Movements — Rotation (Day/Night), Revolution (Seasons)", key:true },
-        { id:"g04", n:"Atmosphere — Layers, Composition, Pressure Belts", key:true },
-        { id:"g05", n:"Monsoon System — Formation, Types, Indian Monsoon", key:true },
-        { id:"g06", n:"Ocean Currents, Tides & Marine Geography", key:false },
-        { id:"g07", n:"Rocks & Minerals — Igneous, Sedimentary, Metamorphic", key:true },
-        { id:"g08", n:"Earthquakes & Volcanoes — Types & Distribution", key:true },
-        { id:"g09", n:"Landforms — Mountains, Plateaus, Plains, Valleys", key:true },
-        { id:"g10", n:"Drainage Patterns & River Systems", key:true }
-      ]},
-      { name: "India — Physical Features", topics: [
-        { id:"g11", n:"Himalayas — Greater, Lesser, Outer Himalayas & Trans-Himalaya", key:true },
-        { id:"g12", n:"Northern Plains — Formation, Types (Bhangar, Khadar)", key:true },
-        { id:"g13", n:"Peninsular Plateau — Deccan Plateau, Western/Eastern Ghats", key:true },
-        { id:"g14", n:"Coastal Plains — East vs West Coast Differences", key:true },
-        { id:"g15", n:"Island Groups — Andaman & Nicobar, Lakshadweep", key:false },
-        { id:"g16", n:"Himalayan Rivers — Ganga, Yamuna, Brahmaputra, Indus System", key:true },
-        { id:"g17", n:"Peninsular Rivers — Godavari, Krishna, Cauvery, Narmada, Tapti", key:true },
-        { id:"g18", n:"Lakes in India — Types & Important Lakes", key:false },
-        { id:"g19", n:"Climate of India — Tropical Monsoon, Factors & Types", key:true },
-        { id:"g20", n:"Natural Vegetation — Tropical, Deciduous, Alpine, Mangrove", key:true },
-        { id:"g21", n:"Soil Types — Alluvial, Black, Red, Laterite, Desert", key:true },
-        { id:"g22", n:"Mineral Distribution — Iron, Coal, Bauxite, Petroleum", key:true }
-      ]},
-      { name: "India — Economic Geography", topics: [
-        { id:"g23", n:"Agriculture — Kharif, Rabi, Zaid Crops & Major Crops", key:true },
-        { id:"g24", n:"Irrigation Types — Canal, Well, Tank, Drip", key:true },
-        { id:"g25", n:"Major Dams & River Valley Projects", key:true },
-        { id:"g26", n:"Major Industries — Iron & Steel, Textile, Chemicals", key:true },
-        { id:"g27", n:"Energy Resources — Thermal, Hydro, Nuclear, Solar, Wind", key:true },
-        { id:"g28", n:"Transport — Roadways, Railways, Waterways, Airways", key:true },
-        { id:"g29", n:"Major Ports & Shipping", key:false },
-        { id:"g30", n:"Population Geography — Census 2011 Data & Trends", key:true },
-        { id:"g31", n:"Urbanization in India — Smart Cities", key:false },
-        { id:"g32", n:"Economic Regions & Regional Planning", key:false }
-      ]},
-      { name: "Bihar Geography", topics: [
-        { id:"g33", n:"Bihar — Location, Area, Boundaries & Administrative Divisions", key:true },
-        { id:"g34", n:"Physical Divisions — Tarai, Gangetic Plains, Chota Nagpur", key:true },
-        { id:"g35", n:"Rivers of Bihar — Ganga, Gandak, Kosi, Bagmati, Sone, Punpun", key:true },
-        { id:"g36", n:"Climate of Bihar — Monsoon Impact, Floods & Drought", key:true },
-        { id:"g37", n:"Agriculture in Bihar — Rice, Wheat, Maize, Sugarcane, Litchi", key:true },
-        { id:"g38", n:"Minerals & Industries in Bihar", key:true },
-        { id:"g39", n:"Natural Vegetation & Wildlife Sanctuaries in Bihar", key:false },
-        { id:"g40", n:"Major Cities & Transport in Bihar", key:true },
-        { id:"g41", n:"Soil Types in Bihar", key:false },
-        { id:"g42", n:"Tourism Sites in Bihar — Bodhgaya, Nalanda, Rajgir", key:true }
-      ]},
-      { name: "World Geography", topics: [
-        { id:"g43", n:"World's Continents & Oceans — Key Facts", key:true },
-        { id:"g44", n:"Major Mountain Ranges — Andes, Alps, Rockies, Ural", key:false },
-        { id:"g45", n:"Major Rivers of World — Amazon, Nile, Mississippi", key:true },
-        { id:"g46", n:"Desert Regions — Sahara, Gobi, Atacama, Thar", key:false },
-        { id:"g47", n:"Climate Zones of World — Equatorial, Tropical, Mediterranean", key:true },
-        { id:"g48", n:"SAARC Countries — Geography & Relations with India", key:true },
-        { id:"g49", n:"World Economic Geography — Major Resources & Industries", key:false },
-        { id:"g50", n:"International Boundaries & Disputed Territories", key:true }
-      ]}
-    ]
-  },
+ polity:{name:"Polity & Governance",ico:"⚖️",col:"#4a148c",bg:"#f3e5f5",p:true,m:true,chapters:[
+  {name:"Constitutional Foundations",topics:[
+   {id:"p01",n:"Historical Background — Govt of India Acts 1858, 1919, 1935",k:true},
+   {id:"p02",n:"Constituent Assembly — Formation, Members, Key Committees",k:true},
+   {id:"p03",n:"Preamble — WE THE PEOPLE, Values: Sovereign, Socialist, Secular, Democratic",k:true},
+   {id:"p04",n:"Salient Features of Indian Constitution — 22 Features",k:true},
+   {id:"p05",n:"Sources — Borrowed Features from USA, UK, Ireland, USSR, etc.",k:true},
+   {id:"p06",n:"Key Amendments — 42nd, 44th, 52nd, 61st, 73rd, 74th, 86th, 101st, 103rd",k:true},
+   {id:"p07",n:"Single Citizenship, Secular Character, Basic Structure Doctrine",k:false},
+   {id:"p08",n:"Constitutional vs Statutory vs Quasi-Judicial Bodies",k:true}
+  ]},
+  {name:"Fundamental Rights & DPSP",topics:[
+   {id:"p09",n:"Fundamental Rights — Art 12–35 Overview & Key Cases",k:true},
+   {id:"p10",n:"Right to Equality (Art 14–18) — Exceptions, Reasonable Classification",k:true},
+   {id:"p11",n:"Right to Freedom (Art 19–22) — 6 Freedoms, Preventive Detention",k:true},
+   {id:"p12",n:"Rights against Exploitation, Religious & Cultural-Educational Rights",k:true},
+   {id:"p13",n:"Right to Constitutional Remedies — 5 Writs (Art 32): Habeas Corpus etc.",k:true},
+   {id:"p14",n:"DPSP — Art 36–51, Types: Socialist, Gandhian, Liberal-Intellectual",k:true},
+   {id:"p15",n:"Fundamental Duties — Art 51A, 11 Duties (42nd & 86th Amendments)",k:true}
+  ]},
+  {name:"Parliament",topics:[
+   {id:"p16",n:"Parliament — Bicameralism, Composition, Powers & Privileges",k:true},
+   {id:"p17",n:"Lok Sabha — Composition, Speaker, Sessions (Budget/Monsoon/Winter)",k:true},
+   {id:"p18",n:"Rajya Sabha — Composition, Chairman, Special Powers (Art 249, 312)",k:true},
+   {id:"p19",n:"Legislative Process — Ordinary Bill, Money Bill, Constitution Amendment Bill",k:true},
+   {id:"p20",n:"Parliamentary Committees — Standing, Ad-hoc, Financial Committees",k:true},
+   {id:"p21",n:"Budget — Types, Vote on Account, Guillotine, Cut Motions",k:true},
+   {id:"p22",n:"Anti-Defection Law — 10th Schedule, Disqualification",k:true},
+   {id:"p23",n:"Question Hour, Zero Hour & Other Parliamentary Procedures",k:false}
+  ]},
+  {name:"Executive",topics:[
+   {id:"p24",n:"President — Election, Powers (Executive, Legislative, Judicial, Emergency)",k:true},
+   {id:"p25",n:"Vice President — Election, Role, Council of States (Rajya Sabha)",k:false},
+   {id:"p26",n:"Prime Minister — Powers, Functions, Role as Head of Government",k:true},
+   {id:"p27",n:"Council of Ministers — Collective Responsibility, Cabinet Committees",k:true},
+   {id:"p28",n:"Emergency Provisions — National (352), State/President's Rule (356), Financial (360)",k:true},
+   {id:"p29",n:"Governor — Powers, Role, Discretionary Functions, Controversies",k:true}
+  ]},
+  {name:"Judiciary",topics:[
+   {id:"p30",n:"Supreme Court — Composition, Jurisdiction (Original/Appellate/Advisory)",k:true},
+   {id:"p31",n:"High Courts — Structure, Jurisdiction, Writ Jurisdiction (Art 226)",k:true},
+   {id:"p32",n:"Subordinate Courts & Tribunals — Administrative, Armed Forces",k:false},
+   {id:"p33",n:"Judicial Review & Judicial Activism — Landmark Cases",k:true},
+   {id:"p34",n:"PILs — Origin, Procedure, Impact, Misuse Concerns",k:true},
+   {id:"p35",n:"Independence of Judiciary — Appointment, NJAC Judgment (2015)",k:true}
+  ]},
+  {name:"Federalism & Centre-State",topics:[
+   {id:"p36",n:"Federal Features & Unitary Tendencies of Indian Constitution",k:true},
+   {id:"p37",n:"Centre-State Legislative Relations — 7th Schedule (Union/State/Concurrent Lists)",k:true},
+   {id:"p38",n:"Centre-State Administrative & Financial Relations",k:true},
+   {id:"p39",n:"Inter-State Relations — River Disputes, Interstate Council, Cooperative Federalism",k:true},
+   {id:"p40",n:"Special Provisions — J&K (370 Abrogated), 5th & 6th Schedule Tribal Areas",k:true}
+  ]},
+  {name:"Local Government",topics:[
+   {id:"p41",n:"73rd Amendment — Panchayati Raj: 3-Tier System, 29 Subjects, Reservation",k:true},
+   {id:"p42",n:"74th Amendment — Urban Local Bodies: Municipalities, Corporations, Cantonment",k:true},
+   {id:"p43",n:"Bihar Panchayati Raj System — Structure & Recent Elections",k:true},
+   {id:"p44",n:"Urban Local Bodies in Bihar — Patna Municipal Corporation",k:false}
+  ]},
+  {name:"Constitutional Bodies",topics:[
+   {id:"p45",n:"Election Commission — Structure, Powers, Model Code of Conduct, EVMs",k:true},
+   {id:"p46",n:"Comptroller & Auditor General (CAG) — Role, Reports, Independence",k:true},
+   {id:"p47",n:"UPSC & Bihar PSC (BPSC) — Functions, Constitutional Status",k:true},
+   {id:"p48",n:"Finance Commission — Composition, 15th FC Recommendations",k:true},
+   {id:"p49",n:"National Commissions — SC, ST, Women, Minorities, OBC, Backward Classes",k:false}
+  ]},
+  {name:"Elections & RTI",topics:[
+   {id:"p50",n:"Electoral System — FPTP, EVM & VVPAT, Delimitation",k:true},
+   {id:"p51",n:"NOTA, Electoral Bonds, Electoral Reforms — Key Supreme Court Cases",k:false},
+   {id:"p52",n:"Right to Information Act 2005 — Features, Exemptions, PIO",k:true},
+   {id:"p53",n:"Political Parties — Registration, National vs State Party Criteria",k:false},
+   {id:"p54",n:"Important Articles Quick Reference — Art 1, 12–35, 36–51, 52–151, 243–300",k:true}
+  ]}
+ ]},
 
-  polity: {
-    name: "Polity & Governance", emoji: "⚖️", color: "#4a148c", bg: "#f3e5f5",
-    prelims: true, mains: true,
-    chapters: [
-      { name: "Constitutional Foundations", topics: [
-        { id:"p01", n:"Historical Background — Government of India Acts 1858–1935", key:true },
-        { id:"p02", n:"Constituent Assembly — Formation, Members, Committees", key:true },
-        { id:"p03", n:"Preamble — WE THE PEOPLE, Values & Significance", key:true },
-        { id:"p04", n:"Salient Features of Indian Constitution", key:true },
-        { id:"p05", n:"Sources of Indian Constitution — Borrowed Features", key:true },
-        { id:"p06", n:"Key Constitutional Amendments — 42nd, 44th, 52nd, 73rd, 74th, 86th, 101st", key:true },
-        { id:"p07", n:"Single Citizenship & Secular Character", key:false },
-        { id:"p08", n:"Constitutional vs Statutory vs Quasi-Judicial Bodies", key:true }
-      ]},
-      { name: "Fundamental Rights & DPSP", topics: [
-        { id:"p09", n:"Fundamental Rights — Art 12–35 Overview", key:true },
-        { id:"p10", n:"Right to Equality (Art 14–18) — Exceptions & Cases", key:true },
-        { id:"p11", n:"Right to Freedom (Art 19–22) — 6 Freedoms, Preventive Detention", key:true },
-        { id:"p12", n:"Rights against Exploitation, Religious & Cultural-Educational Rights", key:true },
-        { id:"p13", n:"Right to Constitutional Remedies — Writs (Art 32)", key:true },
-        { id:"p14", n:"DPSP — Art 36–51, Types: Socialist, Gandhian, Liberal", key:true },
-        { id:"p15", n:"Fundamental Duties — Art 51A, 11 Duties", key:true }
-      ]},
-      { name: "Parliament", topics: [
-        { id:"p16", n:"Parliament — Bicameralism, Composition & Powers", key:true },
-        { id:"p17", n:"Lok Sabha — Composition, Speaker, Sessions, Powers", key:true },
-        { id:"p18", n:"Rajya Sabha — Composition, Chairman, Special Powers", key:true },
-        { id:"p19", n:"Legislative Process — Ordinary Bill, Money Bill, Constitutional Bill", key:true },
-        { id:"p20", n:"Parliamentary Committees — Standing, Ad-hoc, Financial", key:true },
-        { id:"p21", n:"Budget — Process, Types, Vote on Account", key:true },
-        { id:"p22", n:"Anti-Defection Law — 10th Schedule", key:true },
-        { id:"p23", n:"Question Hour, Zero Hour & Parliamentary Procedures", key:false }
-      ]},
-      { name: "Executive", topics: [
-        { id:"p24", n:"President — Election, Powers (Executive, Legislative, Judicial, Emergency)", key:true },
-        { id:"p25", n:"Vice President & Council of States", key:false },
-        { id:"p26", n:"Prime Minister — Powers, Functions, Role in Cabinet", key:true },
-        { id:"p27", n:"Council of Ministers — Collective Responsibility, Cabinet Committees", key:true },
-        { id:"p28", n:"Emergency Provisions — Art 352, 356, 360", key:true },
-        { id:"p29", n:"Governor — Powers, Role, Controversies (Art 356)", key:true }
-      ]},
-      { name: "Judiciary", topics: [
-        { id:"p30", n:"Supreme Court — Composition, Jurisdiction, Original/Appellate", key:true },
-        { id:"p31", n:"High Courts — Structure, Jurisdiction, Writs", key:true },
-        { id:"p32", n:"Subordinate Courts & Tribunals", key:false },
-        { id:"p33", n:"Judicial Review & Judicial Activism", key:true },
-        { id:"p34", n:"PILs — History, Impact, Misuse", key:true },
-        { id:"p35", n:"Independence of Judiciary — Appointment Controversy, NJAC", key:true }
-      ]},
-      { name: "Federalism & Centre-State", topics: [
-        { id:"p36", n:"Federal Features & Unitary Tendencies of Indian Constitution", key:true },
-        { id:"p37", n:"Centre-State Legislative Relations — 7th Schedule (3 Lists)", key:true },
-        { id:"p38", n:"Centre-State Administrative & Financial Relations", key:true },
-        { id:"p39", n:"Inter-State Relations — River Water Disputes, Cooperative Federalism", key:true },
-        { id:"p40", n:"Special Provisions — J&K (Art 370), Tribal Areas (5th & 6th Schedule)", key:true }
-      ]},
-      { name: "Local Government", topics: [
-        { id:"p41", n:"73rd Amendment — Panchayati Raj, 3-Tier System, Reservation", key:true },
-        { id:"p42", n:"74th Amendment — Urban Local Bodies, Municipalities, Corporations", key:true },
-        { id:"p43", n:"Bihar Panchayati Raj System — Features & Status", key:true },
-        { id:"p44", n:"Urban Local Bodies in Bihar", key:false }
-      ]},
-      { name: "Constitutional Bodies", topics: [
-        { id:"p45", n:"Election Commission — Structure, Powers, Model Code of Conduct", key:true },
-        { id:"p46", n:"Comptroller & Auditor General (CAG) — Role & Functions", key:true },
-        { id:"p47", n:"UPSC & State PSCs — Functions, Independence", key:true },
-        { id:"p48", n:"Finance Commission — Composition, Terms of Reference", key:true },
-        { id:"p49", n:"National Commissions — SC, ST, Women, Minorities, OBC", key:false }
-      ]},
-      { name: "Elections & RTI", topics: [
-        { id:"p50", n:"Electoral System — FPTP, Proportional, EVM & VVPAT", key:true },
-        { id:"p51", n:"NOTA & Electoral Reforms", key:false },
-        { id:"p52", n:"Right to Information Act 2005 — Features & Exemptions", key:true },
-        { id:"p53", n:"Political Parties — Registration, National vs State Party", key:false },
-        { id:"p54", n:"Important Constitutional Articles — Quick Reference 1–395", key:true }
-      ]}
-    ]
-  },
+ economy:{name:"Economy",ico:"💰",col:"#e65100",bg:"#fff3e0",p:true,m:true,chapters:[
+  {name:"Basic Economic Concepts",topics:[
+   {id:"e01",n:"National Income — GDP, GNP, NNP, NDP, Per Capita Income Explained",k:true},
+   {id:"e02",n:"Methods of Measuring National Income — Product, Income, Expenditure Methods",k:true},
+   {id:"e03",n:"Inflation — Types: Demand Pull, Cost Push; WPI, CPI, PPI; Control Measures",k:true},
+   {id:"e04",n:"Unemployment — Types: Structural, Cyclical, Seasonal, Disguised; NSSO Data",k:true},
+   {id:"e05",n:"Economic Growth vs Development — Quantitative vs Qualitative Indicators",k:true},
+   {id:"e06",n:"HDI, GDI, GII, MPI & Other Development Indices (UNDP)",k:true},
+   {id:"e07",n:"Poverty — Definitions, Tendulkar Committee, Rangarajan, SECC, MPI",k:true},
+   {id:"e08",n:"Economic Survey — Key Concepts, Annual GDP, Sectoral Data",k:true}
+  ]},
+  {name:"Agriculture",topics:[
+   {id:"e09",n:"Land Reforms — Zamindari Abolition, Tenancy Reforms, Land Ceiling Acts",k:true},
+   {id:"e10",n:"Green Revolution — HYV Seeds, Irrigation, Fertilizers, Impact, Limitations",k:true},
+   {id:"e11",n:"Agricultural Marketing — APMC Mandis, MSP, eNAM, Kisan Rail",k:true},
+   {id:"e12",n:"Farm Credit — NABARD, Kisan Credit Card, RRBs, SHGs",k:true},
+   {id:"e13",n:"Food Security — PDS, National Food Security Act 2013, AAY",k:true},
+   {id:"e14",n:"PM-KISAN, PM Fasal Bima Yojana, Agricultural Insurance Schemes",k:true},
+   {id:"e15",n:"Major Irrigation Projects — Dams, Command Area Development Authority",k:false},
+   {id:"e16",n:"Organic Farming, Natural Farming, Precision Agriculture — New Trends",k:false}
+  ]},
+  {name:"Industry & Trade Policy",topics:[
+   {id:"e17",n:"Industrial Policy — IPR 1948, 1956; New Industrial Policy 1991",k:true},
+   {id:"e18",n:"LPG Reforms 1991 — Liberalization, Privatization, Globalization; IMF Bailout",k:true},
+   {id:"e19",n:"Public Sector — Role, Disinvestment, Privatization Policy",k:true},
+   {id:"e20",n:"Make in India, Startup India, Atmanirbhar Bharat, PLI Scheme",k:true},
+   {id:"e21",n:"MSME — Definition (Revised), Role in Employment, Credit & Export",k:true},
+   {id:"e22",n:"Special Economic Zones (SEZ), Industrial Corridors — DMIC, CBIC",k:false}
+  ]},
+  {name:"Banking & Financial System",topics:[
+   {id:"e23",n:"RBI — Functions: Banker's Bank, Lender of Last Resort, MPC",k:true},
+   {id:"e24",n:"Monetary Policy Tools — CRR, SLR, Repo Rate, Reverse Repo, MSF, OMO",k:true},
+   {id:"e25",n:"Types of Banks — Commercial, RRB, Cooperative, Payments, Small Finance",k:true},
+   {id:"e26",n:"Priority Sector Lending — Categories (Agriculture, MSMEs, Housing) & Targets",k:false},
+   {id:"e27",n:"Financial Inclusion — PMJDY, Direct Benefit Transfer (DBT), Aadhaar Linking",k:true},
+   {id:"e28",n:"Capital Market — SEBI, BSE (Sensex), NSE (Nifty), Primary vs Secondary Market",k:true},
+   {id:"e29",n:"Insurance Sector — LIC, IRDA, PM Jeevan Jyoti, PM Suraksha Bima",k:false},
+   {id:"e30",n:"Digital Finance — UPI, NEFT, RTGS, IMPS, Fintech, Cryptocurrency Basics",k:true}
+  ]},
+  {name:"Fiscal Policy & Budget",topics:[
+   {id:"e31",n:"Union Budget — Revenue vs Capital Account, Key Terms (BE, RE, Actuals)",k:true},
+   {id:"e32",n:"Fiscal Deficit, Revenue Deficit, Primary Deficit — Differences & Targets",k:true},
+   {id:"e33",n:"FRBM Act 2003 — Fiscal Discipline, Golden Rule, N.K. Singh Committee",k:true},
+   {id:"e34",n:"Tax System — Direct Tax (Income, Corporate) vs Indirect Tax",k:true},
+   {id:"e35",n:"GST — Dual Structure, GST Council, CGST/SGST/IGST/UTGST, 4 Slabs",k:true},
+   {id:"e36",n:"Public Debt — Internal, External, Debt-GDP Ratio, Debt Management",k:false}
+  ]},
+  {name:"Planning & Development Policy",topics:[
+   {id:"e37",n:"Five Year Plans — 1st to 12th: Theme, Strategy & Key Achievements",k:true},
+   {id:"e38",n:"NITI Aayog vs Planning Commission — Structure, Differences, Role",k:true},
+   {id:"e39",n:"Development Programmes — PM Awas, Swachh Bharat, Jal Jeevan Mission",k:true},
+   {id:"e40",n:"Smart Cities Mission, AMRUT, Heritage City Development (HRIDAY)",k:false},
+   {id:"e41",n:"Cooperative Federalism — 15th Finance Commission Recommendations",k:true},
+   {id:"e42",n:"Aspirational Districts Programme — 112 Districts, Indicators",k:false}
+  ]},
+  {name:"Poverty & Employment",topics:[
+   {id:"e43",n:"Poverty Lines — Tendulkar, Rangarajan, International ($2.15/day), MPI",k:true},
+   {id:"e44",n:"Poverty Alleviation — PMGSY, PMAY, DAY-NRLM, SGSY",k:true},
+   {id:"e45",n:"MGNREGS — Features, 100 Days Guarantee, Social Audit, Impact",k:true},
+   {id:"e46",n:"Skill India, PM Kaushal Vikas Yojana (PMKVY), DDUGKY",k:true},
+   {id:"e47",n:"Social Security — EPFO, ESIC, PM Shram Yogi Mandhan (PM-SYM)",k:false}
+  ]},
+  {name:"International Economy",topics:[
+   {id:"e48",n:"Balance of Payments — Current Account (Trade Balance), Capital & Financial Account",k:true},
+   {id:"e49",n:"WTO — TRIPS, TRIMS, GATS, Agriculture Agreement; India's Stand",k:true},
+   {id:"e50",n:"FDI vs FPI — Automatic vs Approval Route, Sectors, Recent Trends",k:true},
+   {id:"e51",n:"IMF, World Bank (IBRD/IDA), ADB — Purpose & India's Role",k:true},
+   {id:"e52",n:"BRICS, G20, SAARC, SCO, ASEAN — Economic Significance for India",k:true}
+  ]},
+  {name:"Bihar Economy",topics:[
+   {id:"e53",n:"Bihar Economy Overview — GSDP, Growth Rate, Sector Contribution",k:true},
+   {id:"e54",n:"Agriculture in Bihar — Litchi (GI Tag), Makhana, Shahi Litchi, Mango, Fish",k:true},
+   {id:"e55",n:"Industries in Bihar — Sugar Mills, Jute, Leather, Silk (Bhagalpur)",k:true},
+   {id:"e56",n:"Bihar Industrial Policy & Investment Promotion",k:true},
+   {id:"e57",n:"Employment & Migration — Out-migration Issues, Remittances",k:true},
+   {id:"e58",n:"Government Schemes — 7 Nishchay-1 & 2, Har Ghar Bijli, Jal-Jeevan-Hariyali",k:true},
+   {id:"e59",n:"Bihar Budget 2025-26 — Key Allocations & Priority Sectors",k:true},
+   {id:"e60",n:"Infrastructure in Bihar — Ganga Bridge, NH Projects, Airports, Railways",k:true}
+  ]}
+ ]},
 
-  economy: {
-    name: "Economy", emoji: "💰", color: "#e65100", bg: "#fff3e0",
-    prelims: true, mains: true,
-    chapters: [
-      { name: "Basic Economic Concepts", topics: [
-        { id:"e01", n:"National Income — GDP, GNP, NNP, NDP, Per Capita Income", key:true },
-        { id:"e02", n:"Methods of Measuring National Income — Product, Income, Expenditure", key:true },
-        { id:"e03", n:"Inflation — Types (Demand Pull, Cost Push), WPI, CPI", key:true },
-        { id:"e04", n:"Unemployment — Types, NSSO Data, Disguised Unemployment", key:true },
-        { id:"e05", n:"Economic Growth vs Development — Indicators", key:true },
-        { id:"e06", n:"HDI, GDI, GII & Other Development Indices", key:true },
-        { id:"e07", n:"Poverty — Definitions, Tendulkar Committee, SECC", key:true },
-        { id:"e08", n:"Economic Survey — Key Concepts & Annual Data", key:true }
-      ]},
-      { name: "Agriculture", topics: [
-        { id:"e09", n:"Land Reforms — Zamindari Abolition, Tenancy Reforms, Land Ceiling", key:true },
-        { id:"e10", n:"Green Revolution — HYV Seeds, Impact, Limitations", key:true },
-        { id:"e11", n:"Agricultural Marketing — Mandis, MSP, APMC", key:true },
-        { id:"e12", n:"Farm Credit — NABARD, Kisan Credit Card, RRBs", key:true },
-        { id:"e13", n:"Food Security — PDS, National Food Security Act 2013", key:true },
-        { id:"e14", n:"PM-KISAN, Fasal Bima Yojana & Agricultural Insurance", key:true },
-        { id:"e15", n:"Major Irrigation Projects & Command Area Development", key:false },
-        { id:"e16", n:"Organic Farming, Natural Farming & New Agricultural Trends", key:false }
-      ]},
-      { name: "Industry & Trade Policy", topics: [
-        { id:"e17", n:"Industrial Policy Resolution 1948, 1956 & Industrial Policy 1991", key:true },
-        { id:"e18", n:"LPG Reforms 1991 — Liberalization, Privatization, Globalization", key:true },
-        { id:"e19", n:"Public Sector — Role, Disinvestment, Privatization", key:true },
-        { id:"e20", n:"Make in India, Startup India, PLI Scheme", key:true },
-        { id:"e21", n:"MSME — Definition, Role in Employment & Export", key:true },
-        { id:"e22", n:"Special Economic Zones (SEZ) & Industrial Corridors", key:false }
-      ]},
-      { name: "Banking & Financial System", topics: [
-        { id:"e23", n:"RBI — Functions, Monetary Policy Committee (MPC)", key:true },
-        { id:"e24", n:"Monetary Policy Tools — CRR, SLR, Repo, Reverse Repo, MSF", key:true },
-        { id:"e25", n:"Types of Banks — Commercial, RRB, Cooperative, Payment Banks", key:true },
-        { id:"e26", n:"Priority Sector Lending — Categories & Targets", key:false },
-        { id:"e27", n:"Financial Inclusion — PMJDY, Direct Benefit Transfer", key:true },
-        { id:"e28", n:"Capital Market — SEBI, Stock Exchange, Primary & Secondary", key:true },
-        { id:"e29", n:"Insurance Sector — LIC, IRDA, Pradhan Mantri Jeevan Jyoti", key:false },
-        { id:"e30", n:"Digital Finance — UPI, NEFT, RTGS, IMPS, Fintech", key:true }
-      ]},
-      { name: "Fiscal Policy & Budget", topics: [
-        { id:"e31", n:"Union Budget — Types, Key Terms, Revenue vs Capital", key:true },
-        { id:"e32", n:"Fiscal Deficit, Revenue Deficit & Primary Deficit", key:true },
-        { id:"e33", n:"FRBM Act 2003 — Fiscal Discipline", key:true },
-        { id:"e34", n:"Tax System — Direct (Income Tax, Corporate Tax) & Indirect", key:true },
-        { id:"e35", n:"GST — Structure, Dual Model, GST Council, CGST, SGST, IGST", key:true },
-        { id:"e36", n:"Public Debt — Internal, External, Debt Management", key:false }
-      ]},
-      { name: "Planning & Development Policy", topics: [
-        { id:"e37", n:"Five Year Plans — 1st to 12th Key Features & Themes", key:true },
-        { id:"e38", n:"NITI Aayog vs Planning Commission — Difference & Role", key:true },
-        { id:"e39", n:"Development Programmes — PM Awas, Swachh Bharat, Jal Jeevan", key:true },
-        { id:"e40", n:"Smart Cities, AMRUT & Urban Development", key:false },
-        { id:"e41", n:"Cooperative Federalism — 15th Finance Commission", key:true },
-        { id:"e42", n:"Aspirational Districts Programme", key:false }
-      ]},
-      { name: "Poverty & Employment", topics: [
-        { id:"e43", n:"Poverty Lines — Tendulkar, Rangarajan, Multidimensional Poverty", key:true },
-        { id:"e44", n:"Poverty Alleviation Programmes — PMGSY, PMAY, NRLM", key:true },
-        { id:"e45", n:"MGNREGS — Features, Entitlements, Impact", key:true },
-        { id:"e46", n:"Skill India, PM Kaushal Vikas Yojana, DDUGKY", key:true },
-        { id:"e47", n:"Social Security Schemes — EPFO, ESI, PM Shram Yogi Mandhan", key:false }
-      ]},
-      { name: "International Economy", topics: [
-        { id:"e48", n:"Balance of Payments — Current Account, Capital Account", key:true },
-        { id:"e49", n:"WTO — TRIPS, TRIMS, GATS, India's Stand", key:true },
-        { id:"e50", n:"FDI vs FPI — Routes, Sectors, Recent Trends", key:true },
-        { id:"e51", n:"IMF, World Bank, ADB — Purpose & India's Role", key:true },
-        { id:"e52", n:"BRICS, SAARC, G20 — Economic Significance", key:true }
-      ]},
-      { name: "Bihar Economy", topics: [
-        { id:"e53", n:"Bihar Economy Overview — GSDP, Growth Rate, Sector Share", key:true },
-        { id:"e54", n:"Agriculture in Bihar — Major Crops, Issues, Makhana, Litchi, Shahi Litchi", key:true },
-        { id:"e55", n:"Industries in Bihar — Sugar, Jute, Leather, Silk", key:true },
-        { id:"e56", n:"Bihar Industrial Policy & Investment", key:true },
-        { id:"e57", n:"Employment & Migration — Bihar Labour Issues", key:true },
-        { id:"e58", n:"Government Schemes — Bihar Specific (7 Nishchay, Har Ghar Bijli)", key:true },
-        { id:"e59", n:"Bihar Budget — Key Allocations & Schemes", key:true },
-        { id:"e60", n:"Infrastructure in Bihar — Roads, Railways, Bridges, Airports", key:true }
-      ]}
-    ]
-  },
+ science:{name:"Science & Technology",ico:"🔬",col:"#00695c",bg:"#e0f2f1",p:true,m:false,chapters:[
+  {name:"Physics",topics:[
+   {id:"s01",n:"Measurement & SI Units — 7 Base Units, Derived Units, Scientific Notation",k:true},
+   {id:"s02",n:"Motion & Newton's Laws — Equations of Motion, Momentum, Inertia",k:true},
+   {id:"s03",n:"Work, Energy & Power — Kinetic, Potential, Conservation of Energy",k:true},
+   {id:"s04",n:"Gravitation — Universal Law, g Variation, Satellites, Escape Velocity",k:true},
+   {id:"s05",n:"Properties of Matter — Pressure, Buoyancy, Archimedes, Surface Tension, Viscosity",k:true},
+   {id:"s06",n:"Heat & Thermodynamics — Conduction, Convection, Radiation, Specific Heat",k:true},
+   {id:"s07",n:"Sound — Properties, Speed, Ultrasound, Echo, SONAR Applications",k:false},
+   {id:"s08",n:"Light — Reflection, Refraction, Total Internal Reflection, Lenses & Mirrors",k:true},
+   {id:"s09",n:"Optical Instruments — Microscope, Telescope, Human Eye, Defects",k:false},
+   {id:"s10",n:"Electricity — Ohm's Law, Resistance, Circuits, Power, Heating Effect",k:true},
+   {id:"s11",n:"Magnetism & Electromagnetism — Faraday's Laws, Generator, Transformer",k:true},
+   {id:"s12",n:"Electromagnetic Spectrum — Radio to Gamma Rays, Applications",k:true},
+   {id:"s13",n:"Modern Physics — Radioactivity, Alpha, Beta, Gamma, Half-Life",k:true},
+   {id:"s14",n:"Nuclear Energy — Fission, Fusion, Reactors, India's Nuclear Programme",k:true},
+   {id:"s15",n:"Space Technology — Orbits, Satellites, GPS Working Principle",k:true}
+  ]},
+  {name:"Chemistry",topics:[
+   {id:"s16",n:"Atomic Structure — Proton, Neutron, Electron; Bohr Model; Isotopes",k:true},
+   {id:"s17",n:"Periodic Table — 18 Groups, 7 Periods, Trends (Atomic Radius, EN, IE)",k:true},
+   {id:"s18",n:"Chemical Bonding — Ionic, Covalent, Metallic, Hydrogen Bonds",k:true},
+   {id:"s19",n:"Acids, Bases & Salts — pH Scale, Buffer Solutions, Indicators",k:true},
+   {id:"s20",n:"Oxidation & Reduction — Redox Reactions, Bleaching, Corrosion Prevention",k:true},
+   {id:"s21",n:"Metals & Non-metals — Physical/Chemical Properties, Reactions, Uses",k:true},
+   {id:"s22",n:"Carbon Compounds — Organic Chemistry Basics, Hydrocarbons, Functional Groups",k:true},
+   {id:"s23",n:"Polymers, Plastics, Rubber — Natural vs Synthetic, Thermoplastic vs Thermoset",k:false},
+   {id:"s24",n:"Fuels — Types, Calorific Value, Combustion, Green & Alternative Fuels",k:true},
+   {id:"s25",n:"Fertilizers & Pesticides — Types, Chemical Composition, Environmental Harm",k:true},
+   {id:"s26",n:"Common Chemical Substances in Daily Life — Baking Soda, Bleach, Soap",k:true},
+   {id:"s27",n:"Environmental Chemistry — Air Pollutants, Water Pollutants, Ozone Depletion",k:true}
+  ]},
+  {name:"Biology",topics:[
+   {id:"s28",n:"Cell — Structure, Prokaryotic vs Eukaryotic, Cell Division (Mitosis/Meiosis)",k:true},
+   {id:"s29",n:"Genetics — DNA, RNA, Mendel's Laws, Chromosomes, Genetic Disorders",k:true},
+   {id:"s30",n:"Evolution — Darwin's Natural Selection, Evidence, Human Evolution",k:true},
+   {id:"s31",n:"Plant Kingdom — Classification, Photosynthesis (Light/Dark Reactions), Transpiration",k:true},
+   {id:"s32",n:"Animal Kingdom — Classification: Major Phyla & Characteristics",k:false},
+   {id:"s33",n:"Human Digestive System — Organs, Enzymes, Absorption, Deficiency Disorders",k:true},
+   {id:"s34",n:"Human Respiratory System — Breathing, Lungs, Gas Exchange, Respiration Types",k:true},
+   {id:"s35",n:"Human Circulatory System — Heart, Blood, Blood Groups (ABO, Rh), Diseases",k:true},
+   {id:"s36",n:"Human Nervous System — Brain Parts, Spinal Cord, Neuron, Reflex Arc",k:true},
+   {id:"s37",n:"Endocrine System — Hormones, Glands, Diabetes, Thyroid, Growth Hormone",k:true},
+   {id:"s38",n:"Nutrition — Vitamins (Sources, Deficiency Diseases), Minerals, Balanced Diet",k:true},
+   {id:"s39",n:"Diseases — Bacterial, Viral, Protozoan, Fungal; Communicable vs Non-Communicable",k:true},
+   {id:"s40",n:"Vaccines & Immunology — Antibodies, Innate & Adaptive Immunity, Vaccines",k:true},
+   {id:"s41",n:"Biotechnology — GMO, Cloning, CRISPR, DNA Fingerprinting, rDNA Technology",k:true},
+   {id:"s42",n:"Ecology — Food Chains, Energy Pyramids, Trophic Levels, Ecosystem Services",k:true}
+  ]},
+  {name:"Science & Technology (Current)",topics:[
+   {id:"s43",n:"ISRO — Chandrayaan-3 (Moon South Pole), Mangalyaan, Gaganyaan, PSLV, GSLV Mk III",k:true},
+   {id:"s44",n:"DRDO & Defense — Missiles: Agni V, Prithvi, BrahMos, Tejas, INS Vikrant",k:true},
+   {id:"s45",n:"IT & AI — Machine Learning, Deep Learning, ChatGPT, Big Data, Cloud Computing",k:true},
+   {id:"s46",n:"Nanotechnology — Applications in Medicine, Electronics, Agriculture",k:false},
+   {id:"s47",n:"Nuclear Technology — India's 3-Stage Programme, Reactors, Nuclear Suppliers Group",k:true},
+   {id:"s48",n:"Medical Technology — Telemedicine, Organ Transplant, Genome Sequencing",k:false},
+   {id:"s49",n:"Agriculture Technology — Drones, Precision Farming, IoT in Agriculture",k:false},
+   {id:"s50",n:"Clean Energy — National Solar Mission, Wind Energy, Green Hydrogen",k:true},
+   {id:"s51",n:"5G, Internet of Things (IoT), Blockchain — Key Concepts & India's Plans",k:true},
+   {id:"s52",n:"Science in News — Recent Discoveries, CERN, LIGO, Webb Telescope",k:true}
+  ]}
+ ]},
 
-  science: {
-    name: "Science & Technology", emoji: "🔬", color: "#00695c", bg: "#e0f2f1",
-    prelims: true, mains: false,
-    chapters: [
-      { name: "Physics", topics: [
-        { id:"s01", n:"Measurement & SI Units — Fundamental & Derived Units", key:true },
-        { id:"s02", n:"Motion & Newton's Laws — Equations, Inertia, Momentum", key:true },
-        { id:"s03", n:"Work, Energy & Power — Kinetic, Potential, Conservation", key:true },
-        { id:"s04", n:"Gravitation — Universal Law, g, Satellites, Escape Velocity", key:true },
-        { id:"s05", n:"Properties of Matter — Pressure, Buoyancy, Surface Tension, Viscosity", key:true },
-        { id:"s06", n:"Heat & Thermodynamics — Conduction, Convection, Radiation", key:true },
-        { id:"s07", n:"Sound — Properties, Ultrasound, Applications", key:false },
-        { id:"s08", n:"Light — Reflection, Refraction, Total Internal Reflection", key:true },
-        { id:"s09", n:"Optical Instruments — Microscope, Telescope, Human Eye", key:false },
-        { id:"s10", n:"Electricity — Ohm's Law, Resistance, Power, Domestic Wiring", key:true },
-        { id:"s11", n:"Magnetism & Electromagnetism — Faraday's Laws, Transformers", key:true },
-        { id:"s12", n:"Electromagnetic Spectrum — Radio to Gamma, Applications", key:true },
-        { id:"s13", n:"Modern Physics — Radioactivity, Alpha, Beta, Gamma", key:true },
-        { id:"s14", n:"Nuclear Energy — Fission, Fusion, Reactors, India's Nuclear Programme", key:true },
-        { id:"s15", n:"Space Technology — Satellites, GPS, Orbital Mechanics", key:true }
-      ]},
-      { name: "Chemistry", topics: [
-        { id:"s16", n:"Atomic Structure — Proton, Neutron, Electron, Isotopes", key:true },
-        { id:"s17", n:"Periodic Table — Periods, Groups, Trends (Atomic Radius, Electronegativity)", key:true },
-        { id:"s18", n:"Chemical Bonding — Ionic, Covalent, Metallic, Hydrogen Bonds", key:true },
-        { id:"s19", n:"Acids, Bases & Salts — pH Scale, Buffer, Indicators", key:true },
-        { id:"s20", n:"Oxidation & Reduction — Redox, Bleaching, Corrosion", key:true },
-        { id:"s21", n:"Metals & Non-metals — Properties, Reactions, Uses", key:true },
-        { id:"s22", n:"Carbon Compounds — Organic Chemistry Basics, Hydrocarbons", key:true },
-        { id:"s23", n:"Polymers, Plastics, Rubber — Natural vs Synthetic", key:false },
-        { id:"s24", n:"Fuels — Types, Calorific Value, Combustion, Green Fuels", key:true },
-        { id:"s25", n:"Fertilizers & Pesticides — Types, Chemical Composition, Harm", key:true },
-        { id:"s26", n:"Common Chemical Substances — Daily Life Chemistry", key:true },
-        { id:"s27", n:"Environmental Chemistry — Air/Water Pollutants, Ozone", key:true }
-      ]},
-      { name: "Biology", topics: [
-        { id:"s28", n:"Cell — Structure, Prokaryotic vs Eukaryotic, Cell Division (Mitosis/Meiosis)", key:true },
-        { id:"s29", n:"Genetics — DNA, RNA, Mendel's Laws, Chromosomes", key:true },
-        { id:"s30", n:"Evolution — Darwin's Theory, Natural Selection, Human Evolution", key:true },
-        { id:"s31", n:"Plant Kingdom — Classification, Photosynthesis, Transpiration", key:true },
-        { id:"s32", n:"Animal Kingdom — Classification, Major Phyla", key:false },
-        { id:"s33", n:"Human Digestive System — Organs, Enzymes, Absorption", key:true },
-        { id:"s34", n:"Human Respiratory System — Breathing, Lungs, Gas Exchange", key:true },
-        { id:"s35", n:"Human Circulatory System — Heart, Blood, Blood Groups, ECG", key:true },
-        { id:"s36", n:"Human Nervous System — Brain, Spinal Cord, Neuron, Reflexes", key:true },
-        { id:"s37", n:"Endocrine System — Hormones, Glands, Diabetes, Thyroid", key:true },
-        { id:"s38", n:"Nutrition — Vitamins, Minerals, Deficiency Diseases, Balanced Diet", key:true },
-        { id:"s39", n:"Diseases — Bacterial, Viral, Protozoan, Fungal, Worm", key:true },
-        { id:"s40", n:"Vaccines & Immunology — Antibodies, Innate & Adaptive Immunity", key:true },
-        { id:"s41", n:"Biotechnology — GMO, Cloning, CRISPR, DNA Fingerprinting", key:true },
-        { id:"s42", n:"Ecology — Food Chains, Pyramids, Ecosystem Services", key:true }
-      ]},
-      { name: "Science & Technology (Current)", topics: [
-        { id:"s43", n:"ISRO Missions — Chandrayaan, Mangalyaan, Gaganyaan, PSLV, GSLV", key:true },
-        { id:"s44", n:"DRDO & Defense Technology — Missiles (Agni, Prithvi, BrahMos)", key:true },
-        { id:"s45", n:"Information Technology — AI, Machine Learning, Big Data, Cloud", key:true },
-        { id:"s46", n:"Nanotechnology — Applications in Medicine, Electronics, Agriculture", key:false },
-        { id:"s47", n:"Nuclear Technology — Reactors, Three-stage Programme", key:true },
-        { id:"s48", n:"Medical Technology — Innovations, Organ Transplant, Telemedicine", key:false },
-        { id:"s49", n:"Agriculture Technology — Drone, Precision Farming, IoT in Agriculture", key:false },
-        { id:"s50", n:"Clean Energy — Solar Mission, Wind Energy, Hydrogen", key:true },
-        { id:"s51", n:"Internet of Things, 5G, Blockchain — Key Concepts", key:true },
-        { id:"s52", n:"Science in News — Recent Discoveries & Developments", key:true }
-      ]}
-    ]
-  },
+ bihar:{name:"Bihar Special",ico:"🌾",col:"#558b2f",bg:"#f1f8e9",p:true,m:true,chapters:[
+  {name:"History of Bihar",topics:[
+   {id:"b01",n:"Ancient Bihar — Magadha Mahajanapada, Rise to Power, Rajgriha",k:true},
+   {id:"b02",n:"Maurya Empire — Pataliputra as Capital, Chandragupta, Ashoka's Legacy",k:true},
+   {id:"b03",n:"Gupta Period — Nalanda University, Vikramshila Mahavihara, Literary Flourishing",k:true},
+   {id:"b04",n:"Medieval Bihar — Muslim Rule, Bakhtiyar Khilji & Destruction of Nalanda",k:true},
+   {id:"b05",n:"Bihar under Mughals — Sher Shah Suri: Grand Trunk Road, Administrative Reforms",k:true},
+   {id:"b06",n:"Colonial Bihar — Permanent Settlement, Impact on Peasantry, Indigo Revolt",k:true},
+   {id:"b07",n:"Role of Bihar in 1857 Revolt — Veer Kunwar Singh of Jagdishpur",k:true},
+   {id:"b08",n:"Champaran Satyagraha 1917 — Gandhi's First Satyagraha in India, Indigo Farmers",k:true},
+   {id:"b09",n:"Freedom Movement in Bihar — Rajendra Prasad, JP Narayan, Bihar's Contribution",k:true},
+   {id:"b10",n:"Formation of Bihar State 1912 (from Bengal), Jharkhand Separation 2000",k:true}
+  ]},
+  {name:"Geography of Bihar",topics:[
+   {id:"b11",n:"Location, Area (94,163 sq km), Boundaries — UP (W), Jharkhand (S), WB (E), Nepal (N)",k:true},
+   {id:"b12",n:"Physical Divisions — Terai Belt, North Bihar Plains, South Bihar Plateau",k:true},
+   {id:"b13",n:"River Systems — Importance, Flood Issues (Kosi — Sorrow of Bihar), Embankments",k:true},
+   {id:"b14",n:"Climate — Tropical Monsoon, Rainfall: 1000-1500mm, Flood-prone Districts",k:true},
+   {id:"b15",n:"Agriculture Zones — Sugarcane Belt (Champaran), Rice Belt, Pulse Zone (Gaya)",k:true},
+   {id:"b16",n:"Minerals — Mica, Pyrite, Silica; Limited after Jharkhand Separation",k:false},
+   {id:"b17",n:"Forests & Wildlife — Valmiki Tiger Reserve (West Champaran), Vikramshila Gangetic Dolphin Sanctuary",k:true},
+   {id:"b18",n:"Soil Types — New Alluvial, Old Alluvial, Sandy, Calcareous",k:false},
+   {id:"b19",n:"Major Cities — Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, Purnia",k:true},
+   {id:"b20",n:"Tourism Sites — Bodhgaya, Nalanda, Rajgir, Vaishali, Pawapuri, Vikramshila",k:true}
+  ]},
+  {name:"Bihar Economy",topics:[
+   {id:"b21",n:"Bihar's Economy — GSDP ~8-10% growth, Special Category State Demand, Per Capita Income",k:true},
+   {id:"b22",n:"Agriculture — Litchi (Muzaffarpur, GI Tag), Makhana (Darbhanga), Shahi Litchi, Mango",k:true},
+   {id:"b23",n:"Industries — Sugar Mills (Champaran), Jute (Katihar), Leather (Hajipur), Silk (Bhagalpur)",k:true},
+   {id:"b24",n:"Bihar Industrial Investment Promotion Policy 2016, BIADA, Industrial Parks",k:true},
+   {id:"b25",n:"Employment & Migration — 2nd Largest Out-migrant State, Remittances Economy",k:true},
+   {id:"b26",n:"7 Nishchay Part-1 & Part-2 — Youth Power, Women Power, Development Components",k:true},
+   {id:"b27",n:"Har Ghar Bijli (Electrification), Jal-Jeevan-Hariyali Mission, Tree Plantation",k:true},
+   {id:"b28",n:"Infrastructure — Mahatma Gandhi Setu, New Ganga Bridges, NH Projects, Patna Metro",k:true}
+  ]},
+  {name:"Bihar Culture & Society",topics:[
+   {id:"b29",n:"Madhubani / Mithila Painting — Distinctive Style, UNESCO Intangible Heritage",k:true},
+   {id:"b30",n:"Patna Kalam / Patna School of Painting — Colonial Era Art Style",k:false},
+   {id:"b31",n:"Folk Music & Dance — Jat-Jatin, Bidesia, Jhijhiya, Domkach, Bidai",k:true},
+   {id:"b32",n:"Languages — Hindi (Official), Maithili (8th Schedule), Bhojpuri, Magahi, Angika",k:true},
+   {id:"b33",n:"Festivals — Chhath Puja (UNESCO ICH 2024), Sonepur Mela (Asia's Largest Cattle Fair), Pitru Paksha Mela (Gaya)",k:true},
+   {id:"b34",n:"Religious Sites — Bodhgaya (Buddhism), Pawapuri (Jainism), Patna Sahib (Sikhism), Munger (Yoga)",k:true},
+   {id:"b35",n:"Architecture — Golghar (Patna), Patna Museum, Takht Sri Patna Sahib Gurudwara",k:false}
+  ]},
+  {name:"Contemporary Bihar",topics:[
+   {id:"b36",n:"Administrative Structure — 38 Districts, 9 Divisions, Commissionerates, State Capital",k:true},
+   {id:"b37",n:"Recent Development Projects — AIIMS Patna, IIT Patna, NIT Patna, New Bridges",k:true},
+   {id:"b38",n:"Bihar Budget 2025-26 — Key Allocations: Agriculture, Education, Infrastructure",k:true},
+   {id:"b39",n:"Important Personalities — Chanakya, Dr. Rajendra Prasad, JP Narayan, Srikrishna Sinha",k:true},
+   {id:"b40",n:"Bihar in National Politics — Alliance Politics, NDA, Nitish Kumar, National Significance",k:true}
+  ]}
+ ]},
 
-  bihar: {
-    name: "Bihar Special", emoji: "🌾", color: "#558b2f", bg: "#f1f8e9",
-    prelims: true, mains: true,
-    chapters: [
-      { name: "History of Bihar", topics: [
-        { id:"b01", n:"Ancient Bihar — Magadha Mahajanapada & Rise to Power", key:true },
-        { id:"b02", n:"Maurya Empire — Pataliputra as Capital, Ashoka's Legacy", key:true },
-        { id:"b03", n:"Gupta Period — Nalanda University, Vikramshila", key:true },
-        { id:"b04", n:"Medieval Bihar — Muslim Rule, Bakhtiyar Khilji & Nalanda Destruction", key:true },
-        { id:"b05", n:"Bihar under Mughal Rule — Sher Shah Suri (Grand Trunk Road)", key:true },
-        { id:"b06", n:"Colonial Bihar — Permanent Settlement, Impact on Peasants", key:true },
-        { id:"b07", n:"Role of Bihar in 1857 Revolt — Kunwar Singh of Jagdishpur", key:true },
-        { id:"b08", n:"Champaran Satyagraha 1917 — Gandhi's First in India", key:true },
-        { id:"b09", n:"Freedom Movement in Bihar — Rajendra Prasad, JP Narayan", key:true },
-        { id:"b10", n:"Formation of Bihar State 1912, Jharkhand Separation 2000", key:true }
-      ]},
-      { name: "Geography of Bihar", topics: [
-        { id:"b11", n:"Location, Area, Boundaries — Bihar's Geographical Position", key:true },
-        { id:"b12", n:"Physical Divisions — Terai, North Bihar Plains, South Bihar Plateau", key:true },
-        { id:"b13", n:"River Systems in Bihar — Importance & Flood Issues", key:true },
-        { id:"b14", n:"Climate — Tropical Monsoon, Rainfall Patterns, Floods & Droughts", key:true },
-        { id:"b15", n:"Agriculture Zones in Bihar — Crops & Seasonal Patterns", key:true },
-        { id:"b16", n:"Minerals in Bihar — Limited Mineral Wealth", key:false },
-        { id:"b17", n:"Forests & Wildlife — Valmiki Tiger Reserve, Wildlife Sanctuaries", key:true },
-        { id:"b18", n:"Soil Types in Bihar — Alluvial, Sandy, Clay", key:false },
-        { id:"b19", n:"Major Cities — Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga", key:true },
-        { id:"b20", n:"Tourism Sites — Bodhgaya, Nalanda, Rajgir, Vaishali, Pawapuri", key:true }
-      ]},
-      { name: "Bihar Economy", topics: [
-        { id:"b21", n:"Bihar's Economy — GSDP, Growth Trends, Special Category Status Demand", key:true },
-        { id:"b22", n:"Agriculture — Litchi (GI Tag), Makhana, Shahi Litchi, Mango", key:true },
-        { id:"b23", n:"Industries — Sugar Mills, Jute, Leather, Silk (Bhagalpur)", key:true },
-        { id:"b24", n:"Bihar Industrial Investment Promotion Policy", key:true },
-        { id:"b25", n:"Employment & Migration — Out-migration Issues & Solutions", key:true },
-        { id:"b26", n:"7 Nishchay / 7 Nishchay Part 2 — Development Agenda", key:true },
-        { id:"b27", n:"Har Ghar Bijli, Jal-Jeevan-Hariyali Mission", key:true },
-        { id:"b28", n:"Infrastructure — Bridges over Ganga, New Highways, Airports", key:true }
-      ]},
-      { name: "Bihar Culture & Society", topics: [
-        { id:"b29", n:"Madhubani / Mithila Painting — Features, UNESCO Recognition", key:true },
-        { id:"b30", n:"Patna Kalam / Patna School of Painting", key:false },
-        { id:"b31", n:"Folk Music — Maithili, Bhojpuri, Magahi Songs & Dances (Jat-Jatin)", key:true },
-        { id:"b32", n:"Major Languages of Bihar — Hindi, Maithili (8th Schedule), Bhojpuri", key:true },
-        { id:"b33", n:"Festivals of Bihar — Chhath Puja (UNESCO), Sonepur Mela, Pitru Paksha", key:true },
-        { id:"b34", n:"Religious Sites — Buddhist (Bodhgaya), Jain (Pawapuri), Hindu, Muslim", key:true },
-        { id:"b35", n:"Architecture — Mahendru Ghat, Golghar, Takht Sri Patna Sahib", key:false }
-      ]},
-      { name: "Contemporary Bihar", topics: [
-        { id:"b36", n:"Bihar's Administrative Structure — Districts, Divisions, Commissionerates", key:true },
-        { id:"b37", n:"Recent Development Projects in Bihar — AIIMS, IIT, Bridges", key:true },
-        { id:"b38", n:"Bihar Budget 2025-26 — Key Allocations", key:true },
-        { id:"b39", n:"Important Personalities from Bihar — Rajendra Prasad, JP, Chanakya", key:true },
-        { id:"b40", n:"Bihar in National Politics — Current Affairs", key:true }
-      ]}
-    ]
-  },
+ environment:{name:"Environment & Ecology",ico:"🌿",col:"#2e7d32",bg:"#e8f5e9",p:true,m:false,chapters:[
+  {name:"Fundamentals of Ecology",topics:[
+   {id:"en01",n:"Ecosystem — Components (Biotic/Abiotic), Types (Forest, Grassland, Aquatic)",k:true},
+   {id:"en02",n:"Food Chain, Food Web & Energy Pyramids (Number, Biomass, Energy)",k:true},
+   {id:"en03",n:"Biogeochemical Cycles — Carbon Cycle, Nitrogen Cycle, Water Cycle",k:true},
+   {id:"en04",n:"Biodiversity — Genetic, Species & Ecosystem Types; Global & India Hotspots",k:true},
+   {id:"en05",n:"India's Biodiversity — Mega-Diverse Country, Unique Flora & Fauna",k:true},
+   {id:"en06",n:"Wildlife Conservation — In-situ (National Parks) & Ex-situ (Zoos, Gene Banks)",k:true},
+   {id:"en07",n:"Protected Areas — National Parks, Wildlife Sanctuaries, Biosphere Reserves, Tiger Reserves",k:true},
+   {id:"en08",n:"Wetlands — Ramsar Convention 1971, India's 75+ Ramsar Sites",k:true}
+  ]},
+  {name:"Environmental Pollution",topics:[
+   {id:"en09",n:"Air Pollution — Sources, NAAQS, AQI, Smog, Stubble Burning, PM2.5/PM10",k:true},
+   {id:"en10",n:"Water Pollution — Sources, BOD, Eutrophication, Ganga Action Plan, NMCG",k:true},
+   {id:"en11",n:"Soil Pollution & Land Degradation — Causes: Mining, Chemicals; Remediation",k:true},
+   {id:"en12",n:"Solid Waste Management — Segregation, Composting, Landfills, Swachh Bharat",k:true},
+   {id:"en13",n:"Noise Pollution & Radioactive Pollution — Sources, Effects, Standards",k:false},
+   {id:"en14",n:"E-Waste Management Rules 2022 — Extended Producer Responsibility",k:false}
+  ]},
+  {name:"Climate Change",topics:[
+   {id:"en15",n:"Greenhouse Effect — GHGs: CO2, CH4, N2O, CFCs; Enhanced Greenhouse Effect",k:true},
+   {id:"en16",n:"Global Warming — Causes, Effects: Sea Level Rise, Arctic Melting; IPCC Reports",k:true},
+   {id:"en17",n:"UNFCCC, Kyoto Protocol 1997, Paris Agreement 2015 — NDCs, 1.5°C Target",k:true},
+   {id:"en18",n:"India's Climate Action — NDC, National Action Plan on Climate Change (NAPCC), 8 Missions",k:true},
+   {id:"en19",n:"Climate Change Impacts in India — Extreme Events, Monsoon Changes, Glaciers",k:true},
+   {id:"en20",n:"Ozone Layer Depletion — CFCs, Montreal Protocol 1987, Ozone Hole",k:true}
+  ]},
+  {name:"Environmental Laws & Policy",topics:[
+   {id:"en21",n:"Environment Protection Act 1986 — Umbrella Act, MoEFCC, EIA Notification",k:true},
+   {id:"en22",n:"Wildlife Protection Act 1972 — Schedules I-VI, Hunting Prohibition",k:true},
+   {id:"en23",n:"Forest Conservation Act 1980 & Forest Rights Act 2006",k:true},
+   {id:"en24",n:"Water (Prevention & Control of Pollution) Act 1974, Air Act 1981",k:false},
+   {id:"en25",n:"National Green Tribunal (NGT) — Powers, Jurisdiction, Key Judgments",k:true}
+  ]},
+  {name:"Conservation Programmes",topics:[
+   {id:"en26",n:"Project Tiger 1973 — Tiger Reserves, Population Data, Success Story",k:true},
+   {id:"en27",n:"Project Elephant & Snow Leopard — Corridors & Conservation Challenges",k:false},
+   {id:"en28",n:"Biosphere Reserves — UNESCO MAB Programme, 18 Biosphere Reserves in India",k:true},
+   {id:"en29",n:"SDGs — 17 Goals, 169 Targets, India's Performance, 2030 Agenda",k:true},
+   {id:"en30",n:"Green India Mission, CAMPA Fund, Compensatory Afforestation",k:false}
+  ]}
+ ]},
 
-  environment: {
-    name: "Environment & Ecology", emoji: "🌿", color: "#2e7d32", bg: "#e8f5e9",
-    prelims: true, mains: false,
-    chapters: [
-      { name: "Fundamentals of Ecology", topics: [
-        { id:"en01", n:"Ecosystem — Components (Biotic/Abiotic), Types, Functions", key:true },
-        { id:"en02", n:"Food Chain, Food Web & Energy Pyramids (Number, Biomass, Energy)", key:true },
-        { id:"en03", n:"Biogeochemical Cycles — Carbon, Nitrogen, Phosphorus, Water", key:true },
-        { id:"en04", n:"Biodiversity — Types (Genetic, Species, Ecosystem), Hotspots", key:true },
-        { id:"en05", n:"India's Biodiversity — Mega-Diverse Country, Unique Species", key:true },
-        { id:"en06", n:"Wildlife Conservation — In-situ & Ex-situ Methods", key:true },
-        { id:"en07", n:"Protected Areas — National Parks, Wildlife Sanctuaries, Biosphere Reserves, Tiger Reserves", key:true },
-        { id:"en08", n:"Wetlands — Ramsar Convention, Ramsar Sites in India", key:true }
-      ]},
-      { name: "Environmental Pollution", topics: [
-        { id:"en09", n:"Air Pollution — Sources, Effects, NAAQS, AQI, Smog", key:true },
-        { id:"en10", n:"Water Pollution — Sources, BOD, Eutrophication, Ganga Cleaning", key:true },
-        { id:"en11", n:"Soil Pollution & Land Degradation — Causes & Remediation", key:true },
-        { id:"en12", n:"Solid Waste Management — Segregation, Composting, Landfills", key:true },
-        { id:"en13", n:"Noise & Radioactive Pollution", key:false },
-        { id:"en14", n:"E-Waste Management Rules", key:false }
-      ]},
-      { name: "Climate Change", topics: [
-        { id:"en15", n:"Greenhouse Effect & Enhanced Greenhouse Gases — CO2, CH4, N2O", key:true },
-        { id:"en16", n:"Global Warming — Causes, Effects, IPCC Reports", key:true },
-        { id:"en17", n:"UNFCCC — COP Meetings, Kyoto Protocol, Paris Agreement 2015", key:true },
-        { id:"en18", n:"India's NDC Commitments & Climate Action Plans", key:true },
-        { id:"en19", n:"Climate Change Impacts — Sea Level Rise, Extreme Events", key:true },
-        { id:"en20", n:"Ozone Layer Depletion — Montreal Protocol", key:true }
-      ]},
-      { name: "Environmental Laws & Policy", topics: [
-        { id:"en21", n:"Environment Protection Act 1986 & Rules", key:true },
-        { id:"en22", n:"Wildlife Protection Act 1972 — Schedules", key:true },
-        { id:"en23", n:"Forest Conservation Act 1980 & Forest Rights Act 2006", key:true },
-        { id:"en24", n:"Water (Prevention & Control of Pollution) Act 1974", key:false },
-        { id:"en25", n:"National Green Tribunal (NGT) — Powers & Jurisdiction", key:true }
-      ]},
-      { name: "Conservation Programmes", topics: [
-        { id:"en26", n:"Project Tiger — Milestones, Success, Tiger Reserves in India", key:true },
-        { id:"en27", n:"Project Elephant & Project Snow Leopard", key:false },
-        { id:"en28", n:"Biosphere Reserves in India — UNESCO MAB Programme", key:true },
-        { id:"en29", n:"Sustainable Development Goals (SDGs) — 17 Goals Overview", key:true },
-        { id:"en30", n:"Green India Mission, CAMPA & Compensatory Afforestation", key:false }
-      ]}
-    ]
-  },
+ hindi:{name:"General Hindi (Mains)",ico:"📝",col:"#6d4c41",bg:"#efebe9",p:false,m:true,chapters:[
+  {name:"Hindi Grammar (Vyakaran)",topics:[
+   {id:"hi01",n:"Varna Vichar — Swar (13 Vowels), Vyanjan (33 Consonants), Uchcharan Sthan",k:true},
+   {id:"hi02",n:"Sandhi — Swar Sandhi (Dirgha, Guna, Vriddhi), Vyanjan Sandhi, Visarg Sandhi",k:true},
+   {id:"hi03",n:"Samaas — Tatpurush, Dvandva, Bahuvrihi, Dvigu, Karmadharaya, Avyayibhav",k:true},
+   {id:"hi04",n:"Karak — 8 Cases: Karta, Karma, Karan, Sampradan, Apadan, Sambandh, Adhikaran, Sambodhan",k:true},
+   {id:"hi05",n:"Kriya Bhed — Sakarmak, Akarmak, Prernarthak, Sahayak Kriya",k:true},
+   {id:"hi06",n:"Kaal — Vartaman, Bhoot, Bhavishya Kaal & All Subtypes with Examples",k:true},
+   {id:"hi07",n:"Vakya Bhed — Saral, Sanyukt, Mishrit; Transformation & Shuddhikaran",k:true},
+   {id:"hi08",n:"Muhavare & Lokoktiyan — 100+ Important Idioms & Proverbs",k:true},
+   {id:"hi09",n:"Paryayvachi (Synonyms) & Vilom Shabd (Antonyms) — 300+ Words",k:true},
+   {id:"hi10",n:"Upsarg (Prefixes), Pratyay (Suffixes) & Shabd Rachna",k:true}
+  ]},
+  {name:"Comprehension & Vocabulary",topics:[
+   {id:"hi11",n:"Gadyansh Reading — Comprehension Technique, Answering Methods",k:true},
+   {id:"hi12",n:"Saransh / Sankshepan — Precis Writing: 1/3rd Rule, Steps",k:true},
+   {id:"hi13",n:"Bhavarth Likhna — Meaning Extraction from Poetry & Prose Passages",k:true},
+   {id:"hi14",n:"Shabd Bhandar — Tatsam, Tadbhav, Deshaj, Videshi, Sankar Shabd",k:true},
+   {id:"hi15",n:"Anekarthi Shabd, Shrutisamabhinnarthi, Yugmanarthi Shabd",k:false}
+  ]},
+  {name:"Nibandh (Essay Writing)",topics:[
+   {id:"hi16",n:"Current Affairs Essays — Environment, Technology, Governance, Economy",k:true},
+   {id:"hi17",n:"Social Issues Essays — Poverty, Literacy, Women Empowerment, Child Labour",k:true},
+   {id:"hi18",n:"Economic Development Essays — Make in India, Agriculture, Budget, GST",k:true},
+   {id:"hi19",n:"Bihar Specific Essays — Bihar Development, Chhath Puja, Tourism, Culture",k:true},
+   {id:"hi20",n:"National/Political Essays — Constitution, Democracy, Federalism, CAA",k:true}
+  ]},
+  {name:"Patra & Avedan (Letter Writing)",topics:[
+   {id:"hi21",n:"Aupcharik Patra (Formal Letter) — Format: Date, Address, Subject, Body, Signature",k:true},
+   {id:"hi22",n:"Karyalay Patra / Sarkari Patra — Official Government Letter Format",k:true},
+   {id:"hi23",n:"Avedan Patra (Application Writing) — Job, Leave, Complaint Applications",k:true},
+   {id:"hi24",n:"Pratibedan / Report Writing — Inquiry Report, Event Report Format",k:false},
+   {id:"hi25",n:"Shikayat Patra & Nivedan Patra — Complaint & Request Letters",k:false}
+  ]}
+ ]},
 
-  hindi: {
-    name: "General Hindi (Mains)", emoji: "📝", color: "#6d4c41", bg: "#efebe9",
-    prelims: false, mains: true,
-    chapters: [
-      { name: "Hindi Grammar (Vyakaran)", topics: [
-        { id:"hi01", n:"Varna Vichar — Swar (Vowels), Vyanjan (Consonants), Uchcharan", key:true },
-        { id:"hi02", n:"Sandhi — Swar Sandhi, Vyanjan Sandhi, Visarg Sandhi with Examples", key:true },
-        { id:"hi03", n:"Samaas — Tatpurush, Dvandva, Bahuvrihi, Dvigu (Compounding)", key:true },
-        { id:"hi04", n:"Karak — Cases: Karta, Karma, Karan, Sampradan, Apadan, Sambandh", key:true },
-        { id:"hi05", n:"Kriya Bhed — Types of Verbs: Sakarmak, Akarmak, Prernarthak", key:true },
-        { id:"hi06", n:"Kaal Bhed — Vartaman, Bhoot, Bhavishya Kaal & Subtypes", key:true },
-        { id:"hi07", n:"Vakya Bhed — Simple, Compound, Complex & Transformation", key:true },
-        { id:"hi08", n:"Muhavare & Lokoktiyan — 100 Important Idioms & Proverbs", key:true },
-        { id:"hi09", n:"Paryayvachi Shabd & Vilom Shabd — 200 Important Words", key:true },
-        { id:"hi10", n:"Upsarg, Pratyay & Shabd Rachna (Prefixes, Suffixes)", key:true }
-      ]},
-      { name: "Comprehension & Vocabulary", topics: [
-        { id:"hi11", n:"Gadyansh Reading — Comprehension Technique & Answer Writing", key:true },
-        { id:"hi12", n:"Saransh / Sankshepan — Precis Writing Methods", key:true },
-        { id:"hi13", n:"Bhavarth Likhna — Meaning Extraction from Poetry/Prose", key:true },
-        { id:"hi14", n:"Shabd Bhandar — Tatsam, Tadbhav, Deshaj, Videshi Shabd", key:true },
-        { id:"hi15", n:"Anekarthi Shabd, Shrutisamabhinnarthi Shabd", key:false }
-      ]},
-      { name: "Nibandh (Essay Writing)", topics: [
-        { id:"hi16", n:"Current Affairs Essays — Environment, Technology, Governance", key:true },
-        { id:"hi17", n:"Social Issues Essays — Poverty, Literacy, Women Empowerment", key:true },
-        { id:"hi18", n:"Economic Development Essays — Make in India, Agriculture, Budget", key:true },
-        { id:"hi19", n:"Bihar Specific Essays — Bihar Development, Culture, Tourism", key:true },
-        { id:"hi20", n:"National/Political Essays — Constitution, Democracy, Federalism", key:true }
-      ]},
-      { name: "Patra & Avedan (Letter Writing)", topics: [
-        { id:"hi21", n:"Aupcharik Patra (Formal Letter) — Format & Types", key:true },
-        { id:"hi22", n:"Karyalay Patra / Sarkari Patra (Official Letters)", key:true },
-        { id:"hi23", n:"Avedan Patra (Application Writing)", key:true },
-        { id:"hi24", n:"Pratibedan / Report Writing", key:false },
-        { id:"hi25", n:"Shikayat Patra & Nivedan Patra", key:false }
-      ]}
-    ]
-  },
-
-  currentAffairs: {
-    name: "Current Affairs", emoji: "📰", color: "#283593", bg: "#e8eaf6",
-    prelims: true, mains: true,
-    chapters: [
-      { name: "Monthly Current Affairs", topics: [
-        { id:"ca01", n:"June 2026 — Government Schemes, Appointments, Awards, Sports", key:true },
-        { id:"ca02", n:"July 2026 — Budget Session, International Events, Bihar News", key:true },
-        { id:"ca03", n:"August 2026 — Independence Day, National/International Affairs", key:true },
-        { id:"ca04", n:"September 2026 — UN General Assembly, Science & Tech, Sports", key:true },
-        { id:"ca05", n:"October 2026 — State Elections, Economic Data, Environment News", key:true },
-        { id:"ca06", n:"November 2026 — Winter Session Parliament, Awards Season", key:true },
-        { id:"ca07", n:"December 2026 — Year-End Review, Annual Reports", key:true },
-        { id:"ca08", n:"January 2027 — Budget Pre-session, Union Budget Prep", key:true },
-        { id:"ca09", n:"February 2027 — Union Budget, Economic Survey", key:true },
-        { id:"ca10", n:"March 2027 — State Budget (Bihar), International Events", key:true },
-        { id:"ca11", n:"April–May 2027 — Pre-Exam Special Current Affairs", key:true },
-        { id:"ca12", n:"June–August 2027 — Final Month Current Affairs Revision", key:true }
-      ]},
-      { name: "Static + Dynamic Mix", topics: [
-        { id:"ca13", n:"Government Schemes (Static) — All Central Schemes with Year & Ministry", key:true },
-        { id:"ca14", n:"Awards & Honours — Bharat Ratna, Padma, Nobel, Booker, Oscars", key:true },
-        { id:"ca15", n:"Sports — Olympics, IPL, Cricket WC, Asian Games, Bihar Players", key:true },
-        { id:"ca16", n:"Science & Tech News — ISRO, DRDO, New Inventions", key:true },
-        { id:"ca17", n:"International Relations — India's Treaties, Summits, Bilateral", key:true },
-        { id:"ca18", n:"Bihar Specific Current Affairs — State Govt Actions & News", key:true }
-      ]}
-    ]
-  }
+ currentAffairs:{name:"Current Affairs",ico:"📰",col:"#283593",bg:"#e8eaf6",p:true,m:true,chapters:[
+  {name:"Monthly Current Affairs",topics:[
+   {id:"ca01",n:"June 2026 — Government Schemes, Key Appointments, Awards, Sports Events",k:true},
+   {id:"ca02",n:"July 2026 — Budget Session Parliament, International Events, Bihar News",k:true},
+   {id:"ca03",n:"August 2026 — Independence Day, National & International Affairs",k:true},
+   {id:"ca04",n:"September 2026 — UN General Assembly, Science & Tech News, Sports",k:true},
+   {id:"ca05",n:"October 2026 — State Elections, Economic Data Releases, Environment News",k:true},
+   {id:"ca06",n:"November 2026 — Winter Session Parliament, Nobel & Other Awards",k:true},
+   {id:"ca07",n:"December 2026 — Year-End Review, Annual Reports & Rankings",k:true},
+   {id:"ca08",n:"January 2027 — Republic Day, Pre-Budget Developments",k:true},
+   {id:"ca09",n:"February 2027 — Union Budget 2027-28, Economic Survey Analysis",k:true},
+   {id:"ca10",n:"March 2027 — Bihar State Budget, International Events, Science News",k:true},
+   {id:"ca11",n:"April–May 2027 — Pre-Exam Special Current Affairs Compilation",k:true},
+   {id:"ca12",n:"June–August 2027 — Final Month Rapid Revision of Current Affairs",k:true}
+  ]},
+  {name:"Static + Dynamic Combination",topics:[
+   {id:"ca13",n:"Government Schemes (Static) — All Central Schemes: Name, Year, Ministry, Beneficiary",k:true},
+   {id:"ca14",n:"Awards & Honours — Bharat Ratna, Padma, Nobel, Booker, Oscar, Khel Ratna",k:true},
+   {id:"ca15",n:"Sports — Olympics 2024 (Paris), Cricket WC, Asian Games, Bihar Players, Records",k:true},
+   {id:"ca16",n:"Science & Tech News — ISRO Missions, DRDO, New Inventions, Patents",k:true},
+   {id:"ca17",n:"International Relations — India's Treaties, Summits, Bilateral Relations",k:true},
+   {id:"ca18",n:"Bihar Specific Current Affairs — State Govt Decisions, Projects, Elections",k:true}
+  ]}
+ ]}
 };
 
-// Weekly schedule: which subjects on which day (0=Sun, 1=Mon...6=Sat)
-const WEEKLY_SUBJECTS = {
-  0: 'holiday',
-  1: ['history', 'geography', 'polity'],
-  2: ['economy', 'science', 'bihar'],
-  3: ['environment', 'hindi', 'currentAffairs'],
-  4: ['history', 'economy', 'bihar'],
-  5: ['geography', 'polity', 'science'],
-  6: 'revision'
+// ── WEEKLY SCHEDULE ──────────────────────────────────────────────────────────
+var WEEK_PLAN = {
+ 0:'holiday',
+ 1:['history','geography','polity'],
+ 2:['economy','science','bihar'],
+ 3:['environment','hindi','currentAffairs'],
+ 4:['history','economy','bihar'],
+ 5:['geography','polity','science'],
+ 6:'revision'
 };
 
-const SUBJECT_COLORS = {
-  history:'#c62828', geography:'#1565c0', polity:'#4a148c',
-  economy:'#e65100', science:'#00695c', bihar:'#558b2f',
-  environment:'#2e7d32', hindi:'#6d4c41', currentAffairs:'#283593'
+var SUB_COLORS = {
+ history:'#c62828',geography:'#1565c0',polity:'#4a148c',
+ economy:'#e65100',science:'#00695c',bihar:'#558b2f',
+ environment:'#2e7d32',hindi:'#6d4c41',currentAffairs:'#283593'
 };
 
-const EXAM_DATE = new Date('2027-09-28');
-const START_DATE = new Date('2026-06-01');
+var EXAM_DATE = new Date('2027-09-28');
 
-// =================== STORAGE ===================
-function getProgress() { return JSON.parse(localStorage.getItem('bpsc_progress') || '{}'); }
-function saveProgress(p) { localStorage.setItem('bpsc_progress', JSON.stringify(p)); }
-function getStreak() { return JSON.parse(localStorage.getItem('bpsc_streak') || '{"count":0,"lastDate":null,"history":[]}'); }
-function saveStreak(s) { localStorage.setItem('bpsc_streak', JSON.stringify(s)); }
-function getDayDone() { return JSON.parse(localStorage.getItem('bpsc_day_done') || '[]'); }
-function saveDayDone(d) { localStorage.setItem('bpsc_day_done', JSON.stringify(d)); }
+// ── STORAGE ───────────────────────────────────────────────────────────────────
+function getProg() { try{ return JSON.parse(localStorage.getItem('bp_prog')||'{}'); }catch(e){ return {}; } }
+function setProg(p) { localStorage.setItem('bp_prog', JSON.stringify(p)); }
+function getStreak() { try{ return JSON.parse(localStorage.getItem('bp_streak')||'{"count":0,"last":null,"hist":[]}'); }catch(e){ return {count:0,last:null,hist:[]}; } }
+function setStreak(s) { localStorage.setItem('bp_streak', JSON.stringify(s)); }
+function getDayDone() { try{ return JSON.parse(localStorage.getItem('bp_days')||'[]'); }catch(e){ return []; } }
+function setDayDone(d) { localStorage.setItem('bp_days', JSON.stringify(d)); }
 
-// =================== HELPERS ===================
+// ── HELPERS ───────────────────────────────────────────────────────────────────
 function todayStr() { return new Date().toISOString().split('T')[0]; }
-function dayOfWeek() { return new Date().getDay(); }
-function formatDate(d) {
-  return d.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-}
+function daysLeft() { return Math.max(0, Math.floor((EXAM_DATE - new Date())/(86400000))); }
+function fmtDate(d) { return d.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
+
 function getPhase() {
-  const now = new Date();
-  if (now < new Date('2026-10-01')) return { num:1, name:'Foundation Phase', color:'#1a237e', bg:'#e8eaf6' };
-  if (now < new Date('2027-03-01')) return { num:2, name:'Deep Study Phase', color:'#2e7d32', bg:'#e8f5e9' };
-  if (now < new Date('2027-07-01')) return { num:3, name:'Revision Phase', color:'#e65100', bg:'#fff3e0' };
-  return { num:4, name:'Final Push Phase', color:'#c62828', bg:'#ffebee' };
-}
-function getAllTopics() {
-  const all = [];
-  Object.entries(SUBJECTS).forEach(([sk, sv]) => {
-    sv.chapters.forEach(ch => ch.topics.forEach(t => all.push({ ...t, subject: sk })));
-  });
-  return all;
-}
-function getSubjectTopics(sk) {
-  const all = [];
-  SUBJECTS[sk].chapters.forEach(ch => ch.topics.forEach(t => all.push(t)));
-  return all;
-}
-function calcSubjectProgress(sk) {
-  const prog = getProgress();
-  const topics = getSubjectTopics(sk);
-  const done = topics.filter(t => prog[t.id]).length;
-  return { done, total: topics.length, pct: topics.length ? Math.round(100*done/topics.length) : 0 };
-}
-function calcOverallProgress() {
-  const prog = getProgress();
-  const all = getAllTopics();
-  const done = all.filter(t => prog[t.id]).length;
-  return { done, total: all.length, pct: all.length ? Math.round(100*done/all.length) : 0 };
-}
-function getDaysLeft() {
-  return Math.max(0, Math.floor((EXAM_DATE - new Date())/(1000*60*60*24)));
-}
-function getNextTopics(sk, count) {
-  const prog = getProgress();
-  const topics = getSubjectTopics(sk);
-  const remaining = topics.filter(t => !prog[t.id]);
-  return remaining.slice(0, count);
-}
-function importanceBadge(s) {
-  if (s.prelims && s.mains) return '<span class="importance-badge badge-both">P + M</span>';
-  if (s.prelims) return '<span class="importance-badge badge-prelims">Prelims</span>';
-  return '<span class="importance-badge badge-mains">Mains</span>';
+ var n = new Date();
+ if (n < new Date('2026-10-01')) return {num:1,name:'Phase 1: Foundation',col:'#1a237e',bg:'#e8eaf6'};
+ if (n < new Date('2027-03-01')) return {num:2,name:'Phase 2: Deep Study',col:'#2e7d32',bg:'#e8f5e9'};
+ if (n < new Date('2027-07-01')) return {num:3,name:'Phase 3: Revision',col:'#e65100',bg:'#fff3e0'};
+ return {num:4,name:'Phase 4: Final Push',col:'#c62828',bg:'#ffebee'};
 }
 
-// =================== STREAK UPDATE ===================
-function updateStreak() {
-  const streak = getStreak();
-  const today = todayStr();
-  if (streak.lastDate === today) return;
-  const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
-  const yStr = yesterday.toISOString().split('T')[0];
-  if (streak.lastDate === yStr) {
-    streak.count++;
-  } else if (streak.lastDate !== today) {
-    streak.count = 1;
-  }
-  streak.lastDate = today;
-  if (!streak.history) streak.history = [];
-  if (!streak.history.includes(today)) streak.history.push(today);
-  saveStreak(streak);
-  document.getElementById('streakCount').textContent = streak.count;
+function tpcPerSession() {
+ var ph = getPhase().num;
+ return [0,4,3,5,6][ph]||4;
 }
 
-// =================== TODAY TAB ===================
+function allTopics() {
+ var r = [];
+ Object.keys(S).forEach(function(k){ S[k].chapters.forEach(function(c){ c.topics.forEach(function(t){ r.push({id:t.id,n:t.n,k:t.k,sub:k}); }); }); });
+ return r;
+}
+
+function subTopics(sk) {
+ var r = [];
+ S[sk].chapters.forEach(function(c){ c.topics.forEach(function(t){ r.push(t); }); });
+ return r;
+}
+
+function subProg(sk) {
+ var p = getProg(), ts = subTopics(sk);
+ var done = ts.filter(function(t){ return p[t.id]; }).length;
+ return {done:done, total:ts.length, pct: ts.length ? Math.round(100*done/ts.length) : 0};
+}
+
+function overallProg() {
+ var p = getProg(), all = allTopics();
+ var done = all.filter(function(t){ return p[t.id]; }).length;
+ return {done:done, total:all.length, pct: all.length ? Math.round(100*done/all.length) : 0};
+}
+
+function nextTopics(sk, n) {
+ var p = getProg(), ts = subTopics(sk);
+ return ts.filter(function(t){ return !p[t.id]; }).slice(0,n);
+}
+
+function ibadge(s) {
+ if (s.p && s.m) return '<span class="ibadge pm">P + M</span>';
+ if (s.p) return '<span class="ibadge p">Prelims</span>';
+ return '<span class="ibadge m">Mains</span>';
+}
+
+// ── RENDER TODAY ──────────────────────────────────────────────────────────────
 function renderToday() {
-  const dow = dayOfWeek();
-  const sched = WEEKLY_SUBJECTS[dow];
-  const phase = getPhase();
-  const topicsPerSession = [0,4,3,5,6][phase.num] || 4;
-  const dayDone = getDayDone();
-  const isMarked = dayDone.includes(todayStr());
+ var dow = new Date().getDay();
+ var sched = WEEK_PLAN[dow];
+ var ph = getPhase();
+ var tps = tpcPerSession();
+ var dayDone = getDayDone();
+ var marked = dayDone.indexOf(todayStr()) >= 0;
+ var html = '';
 
-  const datePart = `
-    <div class="date-display">
-      <div class="day">${new Date().toLocaleDateString('en-IN',{weekday:'long'})}</div>
-      <div class="full-date">${formatDate(new Date())}</div>
-      <span class="phase-badge" style="background:${phase.bg};color:${phase.color};border:1.5px solid ${phase.color}">${phase.name}</span>
-    </div>`;
+ // date box
+ html += '<div class="date-box">';
+ html += '<div class="dayname">' + new Date().toLocaleDateString('en-IN',{weekday:'long'}) + '</div>';
+ html += '<div class="fulldate">' + fmtDate(new Date()) + '</div>';
+ html += '<span class="phase-pill" style="background:'+ph.bg+';color:'+ph.col+';border-color:'+ph.col+'">'+ph.name+'</span>';
+ html += '</div>';
 
-  if (sched === 'holiday') {
-    document.getElementById('today-content').innerHTML = datePart + `
-      <div class="card"><div class="card-body holiday-card">
-        <div class="big-icon">🏖️</div>
-        <h2>Sunday — Rest Day</h2>
-        <p>Recharge your mind. A refreshed brain absorbs better.<br>Light review of previous week is optional.</p>
-      </div></div>`;
-    return;
+ if (sched === 'holiday') {
+  html += '<div class="card"><div class="card-body center-box"><div class="big-ico">🏖️</div><h2 style="color:#c62828">Sunday — Rest Day</h2><p>Recharge your mind. A refreshed brain learns better.<br>Light optional review only.</p></div></div>';
+  document.getElementById('today-content').innerHTML = html;
+  return;
+ }
+
+ if (sched === 'revision') {
+  var p = getProg(); var all = allTopics();
+  var recent = all.filter(function(t){ return p[t.id]; }).slice(-12);
+  html += '<div class="card"><div class="card-body center-box"><div class="big-ico">🔄</div><h2 style="color:#e65100">Saturday — Revision Day</h2>';
+  html += '<p>Revise all topics covered this week. Re-read notes, attempt MCQs, identify weak areas. Do NOT study new topics today.</p></div></div>';
+  html += '<div class="card"><div class="card-header">📋 Recently Completed — Revise These</div><div class="card-body">';
+  if (recent.length === 0) {
+   html += '<div style="text-align:center;padding:20px;color:#999">Start checking off topics from the Subjects tab first! ✅</div>';
+  } else {
+   recent.forEach(function(t){ html += '<div style="padding:6px 0;border-bottom:1px solid #f5f5f5;font-size:.83rem">✅ ' + t.n + '</div>'; });
   }
-  if (sched === 'revision') {
-    const prog = getProgress();
-    const allT = getAllTopics();
-    const recent = allT.filter(t => prog[t.id]).slice(-15);
-    document.getElementById('today-content').innerHTML = datePart + `
-      <div class="card"><div class="card-body revision-card">
-        <div class="big-icon">🔄</div>
-        <h2>Saturday — Revision Day</h2>
-        <p>Revise all topics covered this week. Re-read your notes, attempt MCQs, and identify weak areas. Do NOT start new topics today.</p>
-      </div></div>
-      <div class="card">
-        <div class="card-header">📋 Recently Completed Topics (Re-Revise These)</div>
-        <div class="card-body">
-          ${recent.length ? recent.map(t => `<div style="padding:6px 0;border-bottom:1px solid #f5f5f5;font-size:0.85rem">✅ ${t.n}</div>`).join('') : '<div class="empty-state"><div class="big">📚</div><p>Start checking off topics from the Subjects tab!</p></div>'}
-        </div>
-      </div>
-      <button class="mark-day-btn ${isMarked?'done':''}" onclick="markDayDone()">${isMarked?'✅ Revision Day Done!':'🔄 Mark Revision Complete'}</button>`;
-    return;
+  html += '</div></div>';
+  html += '<button class="btn-main '+(marked?'done-btn':'')+'" onclick="markDayDone()">'+(marked?'✅ Revision Day Done! Keep the Streak 🔥':'🔄 Mark Revision Complete')+'</button>';
+  document.getElementById('today-content').innerHTML = html;
+  return;
+ }
+
+ // Normal study day
+ html += '<div class="info-box">📖 Study 3 subjects today • Each session: 1.5–2 hours • Topics per subject: <strong>'+tps+'</strong></div>';
+
+ // Legend
+ html += '<div class="legend">';
+ html += '<div class="legend-item"><div class="ldot" style="background:#1565c0"></div> Prelims Only</div>';
+ html += '<div class="legend-item"><div class="ldot" style="background:#6a1b9a"></div> Mains Only</div>';
+ html += '<div class="legend-item"><div class="ldot" style="background:#004d40"></div> Prelims+Mains</div>';
+ html += '<div class="legend-item"><span style="background:#fff3e0;color:#e65100;padding:1px 5px;border-radius:3px;font-size:.7rem;border:1px solid #ffcc80;font-weight:700">KEY</span> High Priority</div>';
+ html += '</div>';
+
+ var p = getProg();
+ sched.forEach(function(sk) {
+  var s = S[sk]; var sp = subProg(sk);
+  var nx = nextTopics(sk, tps);
+  html += '<div class="subj-block">';
+  html += '<div class="subj-head" style="background:'+s.bg+'">';
+  html += '<span class="ico">'+s.ico+'</span>';
+  html += '<div class="subj-meta">'+s.name+'<small>'+sp.done+'/'+sp.total+' done ('+sp.pct+'%)</small></div>';
+  html += ibadge(s);
+  html += '</div>';
+  if (nx.length === 0) {
+   html += '<div style="padding:11px 13px;color:#2e7d32;font-weight:600;font-size:.85rem">🎉 All topics done! Great job — revise this subject today.</div>';
+  } else {
+   nx.forEach(function(t) {
+    var done = p[t.id] ? true : false;
+    html += '<div class="topic-row'+(done?' done':'')+'" id="tr-'+t.id+'">';
+    html += '<input type="checkbox" id="cb-'+t.id+'" '+(done?'checked':'')+' onchange="toggleT(\''+t.id+'\',\''+sk+'\')">';
+    html += '<label for="cb-'+t.id+'">'+t.n+(t.k?'<span class="keytag">KEY</span>':'')+'</label>';
+    html += '</div>';
+   });
+   if (sp.done > 0) html += '<div style="padding:5px 13px;font-size:.72rem;color:#aaa">'+sp.done+' done • '+(sp.total-sp.done)+' remaining in this subject</div>';
   }
+  html += '</div>';
+ });
 
-  const prog = getProgress();
-  let subjectBlocks = '';
-  sched.forEach(sk => {
-    const s = SUBJECTS[sk];
-    const nextTopics = getNextTopics(sk, topicsPerSession);
-    const sp = calcSubjectProgress(sk);
-    subjectBlocks += `
-      <div class="subject-block">
-        <div class="subject-block-header" style="background:${s.bg}">
-          <span class="subject-icon">${s.emoji}</span>
-          <div>
-            <div>${s.name}</div>
-            <div style="font-size:0.72rem;font-weight:400;color:#666">${sp.done}/${sp.total} topics done (${sp.pct}%)</div>
-          </div>
-          ${importanceBadge(s)}
-        </div>
-        <div class="topic-list">
-          ${nextTopics.length === 0
-            ? `<div style="padding:12px 14px;color:#2e7d32;font-weight:600;font-size:0.85rem">🎉 All topics completed! Revise this subject.</div>`
-            : nextTopics.map(t => `
-              <div class="topic-item ${prog[t.id]?'completed':''}" id="titem-${t.id}">
-                <input type="checkbox" id="cb-${t.id}" ${prog[t.id]?'checked':''} onchange="toggleTopic('${t.id}','${sk}')">
-                <label for="cb-${t.id}">${t.n}${t.key?'<span class="key-badge">KEY</span>':''}</label>
-              </div>`).join('')
-          }
-          ${sp.done > 0 && nextTopics.length > 0 ? `<div style="padding:6px 14px;font-size:0.75rem;color:#888">↑ ${sp.done} topics done • ${sp.total-sp.done} remaining</div>` : ''}
-        </div>
-      </div>`;
-  });
-
-  document.getElementById('today-content').innerHTML = datePart +
-    `<div class="alert alert-info">📖 Study 3 subjects today. Each session = 1.5-2 hours. Topics per subject: <strong>${topicsPerSession}</strong></div>` +
-    subjectBlocks +
-    `<button class="mark-day-btn ${isMarked?'done':''}" onclick="markDayDone()">${isMarked?'✅ Day Marked Complete! Keep the streak 🔥':'✅ Mark Today as Done & Update Streak 🔥'}</button>`;
+ html += '<button class="btn-main '+(marked?'done-btn':'')+'" onclick="markDayDone()">'+(marked?'✅ Day Marked Complete! Keep the Streak 🔥':'✅ Mark Today as Done & Update Streak 🔥')+'</button>';
+ document.getElementById('today-content').innerHTML = html;
 }
 
-function toggleTopic(id, sk) {
-  const prog = getProgress();
-  prog[id] = !prog[id];
-  saveProgress(prog);
-  const item = document.getElementById('titem-'+id);
-  if (item) item.classList.toggle('completed', prog[id]);
-  renderToday();
+function toggleT(id, sk) {
+ var p = getProg(); p[id] = !p[id]; setProg(p);
+ var row = document.getElementById('tr-'+id);
+ if (row) row.className = 'topic-row' + (p[id]?' done':'');
+ var cb = document.getElementById('cb-'+id); if (cb) cb.checked = !!p[id];
+ // also update subjects tab if open
+ var srow = document.getElementById('sr-'+id);
+ if (srow) { srow.className = 'topic-row' + (p[id]?' done':''); }
+ var scb = document.getElementById('scb-'+id); if (scb) scb.checked = !!p[id];
 }
 
 function markDayDone() {
-  const dayDone = getDayDone();
-  const today = todayStr();
-  if (!dayDone.includes(today)) {
-    dayDone.push(today);
-    saveDayDone(dayDone);
-    updateStreak();
-    const s = getStreak();
-    document.getElementById('streakCount').textContent = s.count;
-    renderToday();
-    renderProgress();
-    setTimeout(()=>{ showCelebration(s.count); }, 200);
-  }
-}
-
-function showCelebration(count) {
-  const div = document.createElement('div');
-  div.innerHTML = `<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:999;display:flex;align-items:center;justify-content:center">
-    <div style="background:#fff;border-radius:16px;padding:30px 40px;text-align:center;max-width:280px">
-      <div style="font-size:3rem">🔥</div>
-      <h2 style="color:#e65100;margin:10px 0">${count} Day Streak!</h2>
-      <p style="color:#555;font-size:0.9rem">Excellent! Keep studying daily to crack BPSC 73rd!</p>
-      <button onclick="this.closest('div').parentElement.remove()" style="margin-top:16px;padding:10px 24px;background:#1a237e;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700">Continue 💪</button>
-    </div>
-  </div>`;
-  document.body.appendChild(div);
-}
-
-// =================== SCHEDULE TAB ===================
-function renderSchedule() {
-  const today = new Date();
-  const startOfWeek = new Date(today);
-  startOfWeek.setDate(today.getDate() - today.getDay()); // Sunday
-
-  let html = '<div class="week-grid">';
-  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const dayDone = getDayDone();
-
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(startOfWeek);
-    d.setDate(startOfWeek.getDate() + i);
-    const dStr = d.toISOString().split('T')[0];
-    const isToday = dStr === todayStr();
-    const isDone = dayDone.includes(dStr);
-    const sched = WEEKLY_SUBJECTS[i];
-    const isHoliday = sched === 'holiday';
-    const isRev = sched === 'revision';
-
-    let pillsHtml = '';
-    if (!isHoliday && !isRev) {
-      sched.forEach(sk => {
-        pillsHtml += `<span class="sub-pill" style="background:${SUBJECT_COLORS[sk]}">${SUBJECTS[sk].emoji} ${SUBJECTS[sk].name}</span>`;
-      });
-    }
-
-    html += `<div class="week-day ${isToday?'today':''} ${isHoliday?'holiday':''} ${isRev?'revision-day':''}">
-      <div class="week-day-header" style="${isToday?'':''}">
-        <span class="day-label">${isToday?'📍 ':''}<strong>${days[i]}</strong></span>
-        <span class="day-date">${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</span>
-        ${isDone?'<span style="color:#2e7d32;font-size:0.8rem;font-weight:700">✅</span>':''}
-        ${isHoliday?'<span style="color:#c62828;font-size:0.75rem;font-weight:600">🏖️ Rest</span>':''}
-        ${isRev?'<span style="color:#e65100;font-size:0.75rem;font-weight:600">🔄 Revision</span>':''}
-      </div>
-      <div class="week-day-subjects">${pillsHtml}</div>
-    </div>`;
-  }
-  html += '</div>';
-  document.getElementById('schedule-content').innerHTML = html;
-}
-
-// =================== SUBJECTS TAB ===================
-function renderSubjects() {
-  let html = '<div class="subjects-grid">';
-  Object.entries(SUBJECTS).forEach(([sk, s]) => {
-    const sp = calcSubjectProgress(sk);
-    html += `<div class="card subject-card" id="scard-${sk}">
-      <div class="subject-card-header" onclick="toggleSubject('${sk}')">
-        <span class="s-icon">${s.emoji}</span>
-        <div class="s-info">
-          <div class="s-name">${s.name}</div>
-          <div class="s-count">${s.done||sp.done} / ${sp.total} topics completed</div>
-          <div class="subject-progress-bar">
-            <div class="subject-progress-fill" style="width:${sp.pct}%;background:${s.color}"></div>
-          </div>
-        </div>
-        ${importanceBadge(s)}
-        <span style="margin-left:8px;color:#888;font-size:1rem" id="sarrow-${sk}">▼</span>
-      </div>
-      <div class="subject-expand" id="sexp-${sk}">
-        ${s.chapters.map(ch => {
-          const prog = getProgress();
-          const chDone = ch.topics.filter(t=>prog[t.id]).length;
-          return `<div class="chapter-block">
-            <div class="chapter-title">
-              📖 ${ch.name}
-              <span class="chapter-progress">${chDone}/${ch.topics.length}</span>
-            </div>
-            <div class="topic-list">
-              ${ch.topics.map(t => `
-                <div class="topic-item ${prog[t.id]?'completed':''}" id="sitem-${t.id}">
-                  <input type="checkbox" id="scb-${t.id}" ${prog[t.id]?'checked':''} onchange="toggleTopicS('${t.id}','${sk}')">
-                  <label for="scb-${t.id}">${t.n}${t.key?'<span class="key-badge">KEY</span>':''}</label>
-                </div>`).join('')}
-            </div>
-          </div>`;
-        }).join('')}
-      </div>
-    </div>`;
-  });
-  html += '</div>';
-  document.getElementById('subjects-content').innerHTML = html;
-}
-
-function toggleSubject(sk) {
-  const exp = document.getElementById('sexp-'+sk);
-  const arrow = document.getElementById('sarrow-'+sk);
-  exp.classList.toggle('open');
-  arrow.textContent = exp.classList.contains('open') ? '▲' : '▼';
-}
-
-function toggleTopicS(id, sk) {
-  const prog = getProgress();
-  prog[id] = !prog[id];
-  saveProgress(prog);
-  const item = document.getElementById('sitem-'+id);
-  if (item) item.classList.toggle('completed', prog[id]);
-  const todayItem = document.getElementById('titem-'+id);
-  if (todayItem) todayItem.classList.toggle('completed', prog[id]);
-  const cb2 = document.getElementById('cb-'+id);
-  if (cb2) cb2.checked = !!prog[id];
-  renderProgress();
-}
-
-// =================== PROGRESS TAB ===================
-function renderProgress() {
-  const overall = calcOverallProgress();
-  const streak = getStreak();
-  const dayDone = getDayDone();
-  const daysLeft = getDaysLeft();
-
-  // Ring
-  const r = 54, circ = 2*Math.PI*r;
-  const offset = circ - (overall.pct/100)*circ;
-
-  // Streak calendar (last 56 days)
-  const calDays = [];
-  for (let i=55; i>=0; i--) {
-    const d = new Date(); d.setDate(d.getDate()-i);
-    calDays.push(d.toISOString().split('T')[0]);
-  }
-  const dayLabels = ['S','M','T','W','T','F','S'];
-  const calHtml = dayLabels.map(l=>`<div>${l}</div>`).join('') +
-    calDays.map(ds => {
-      const isStudied = dayDone.includes(ds);
-      const isT = ds===todayStr();
-      return `<div class="streak-day-cell ${isStudied?'studied':''} ${isT?'today-cell':''}" title="${ds}"></div>`;
-    }).join('');
-
-  let subjectRows = '';
-  Object.entries(SUBJECTS).forEach(([sk,s]) => {
-    const sp = calcSubjectProgress(sk);
-    subjectRows += `<div class="sprow">
-      <span class="sp-icon">${s.emoji}</span>
-      <span class="sp-name">${s.name}</span>
-      <div class="sp-bar"><div class="sp-bar-fill" style="width:${sp.pct}%;background:${s.color}"></div></div>
-      <span class="sp-pct">${sp.pct}%</span>
-    </div>`;
-  });
-
-  document.getElementById('progress-content').innerHTML = `
-    <div class="progress-overview">
-      <div class="card stat-card"><div class="stat-num">${streak.count}</div><div class="stat-label">🔥 Day Streak</div></div>
-      <div class="card stat-card"><div class="stat-num">${daysLeft}</div><div class="stat-label">📅 Days to Exam</div></div>
-      <div class="card stat-card"><div class="stat-num">${overall.done}</div><div class="stat-label">✅ Topics Done</div></div>
-      <div class="card stat-card"><div class="stat-num">${overall.total - overall.done}</div><div class="stat-label">📚 Topics Left</div></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">📊 Overall Progress</div>
-      <div class="card-body" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-        <div class="overall-ring">
-          <div class="ring-container">
-            <svg class="ring-svg" width="130" height="130" viewBox="0 0 130 130">
-              <circle class="ring-bg" cx="65" cy="65" r="${r}"/>
-              <circle class="ring-fill" cx="65" cy="65" r="${r}" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
-            </svg>
-            <div class="ring-text"><div class="pct">${overall.pct}%</div><div class="pct-label">Complete</div></div>
-          </div>
-        </div>
-        <div style="flex:1;min-width:180px">
-          <p style="font-size:0.85rem;color:#555;margin-bottom:8px">📖 <strong>${overall.done}</strong> of <strong>${overall.total}</strong> topics completed</p>
-          <p style="font-size:0.85rem;color:#555;margin-bottom:8px">📅 Study days: <strong>${dayDone.length}</strong></p>
-          <p style="font-size:0.85rem;color:#555;margin-bottom:8px">🎯 Exam: <strong>Sep 28, 2027</strong></p>
-          <p style="font-size:0.85rem;color:#555">⏳ Days left: <strong>${daysLeft}</strong></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">📚 Subject-wise Progress</div>
-      <div class="card-body"><div class="subject-prog-list">${subjectRows}</div></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">🔥 Study Streak (Last 8 Weeks)</div>
-      <div class="card-body">
-        <div class="streak-calendar-labels">${dayLabels.map(l=>`<div>${l}</div>`).join('')}</div>
-        <div class="streak-calendar">${calDays.map(ds=>`<div class="streak-day-cell ${dayDone.includes(ds)?'studied':''} ${ds===todayStr()?'today-cell':''}" title="${ds}"></div>`).join('')}</div>
-        <div style="display:flex;gap:12px;margin-top:8px;font-size:0.75rem;color:#888;align-items:center">
-          <div style="display:flex;align-items:center;gap:4px"><div style="width:12px;height:12px;background:#e0e0e0;border-radius:2px"></div> Not studied</div>
-          <div style="display:flex;align-items:center;gap:4px"><div style="width:12px;height:12px;background:#00897b;border-radius:2px"></div> Studied</div>
-          <div style="display:flex;align-items:center;gap:4px"><div style="width:12px;height:12px;background:#ff6f00;border-radius:2px"></div> Today</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">🏆 Milestones</div>
-      <div class="card-body">
-        <div style="display:grid;gap:8px">
-          ${[
-            {pct:10,label:'Foundation Started',icon:'🌱'},
-            {pct:25,label:'One Quarter Done',icon:'🌿'},
-            {pct:50,label:'Halfway There!',icon:'⭐'},
-            {pct:75,label:'Three Quarters Done',icon:'🏅'},
-            {pct:90,label:'Almost There!',icon:'🔥'},
-            {pct:100,label:'Full Syllabus Covered!',icon:'🏆'},
-          ].map(m => `
-            <div style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;background:${overall.pct>=m.pct?'#e8f5e9':'#f5f5f5'}">
-              <span style="font-size:1.3rem">${m.icon}</span>
-              <div style="flex:1">
-                <div style="font-weight:600;font-size:0.85rem;color:${overall.pct>=m.pct?'#2e7d32':'#999'}">${m.label}</div>
-                <div style="font-size:0.75rem;color:#888">${m.pct}% complete</div>
-              </div>
-              ${overall.pct>=m.pct?'<span style="color:#2e7d32;font-weight:700">✅</span>':'<span style="color:#ccc">○</span>'}
-            </div>`).join('')}
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header" style="color:#c62828">⚠️ Reset Progress</div>
-      <div class="card-body">
-        <p style="font-size:0.85rem;color:#888;margin-bottom:10px">This will clear all your progress and streak data. Use with caution.</p>
-        <button onclick="confirmReset()" style="padding:8px 20px;background:#ffebee;color:#c62828;border:1.5px solid #ef9a9a;border-radius:8px;cursor:pointer;font-weight:600">🗑️ Reset All Progress</button>
-      </div>
-    </div>`;
-}
-
-function confirmReset() {
-  if (confirm('⚠️ Are you sure? All progress and streak will be deleted!')) {
-    localStorage.removeItem('bpsc_progress');
-    localStorage.removeItem('bpsc_streak');
-    localStorage.removeItem('bpsc_day_done');
-    location.reload();
-  }
-}
-
-// =================== TAB NAVIGATION ===================
-function showTab(tabId) {
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-'+tabId).classList.add('active');
-  const idx = ['today','schedule','subjects','progress'].indexOf(tabId);
-  document.querySelectorAll('.tab-btn')[idx]?.classList.add('active');
-  if (tabId==='today') renderToday();
-  if (tabId==='schedule') renderSchedule();
-  if (tabId==='subjects') renderSubjects();
-  if (tabId==='progress') renderProgress();
-}
-
-// =================== INIT ===================
-function init() {
-  document.getElementById('daysLeft').textContent = getDaysLeft();
-  const s = getStreak();
-  document.getElementById('streakCount').textContent = s.count;
+ var dayDone = getDayDone(); var today = todayStr();
+ if (dayDone.indexOf(today) < 0) {
+  dayDone.push(today); setDayDone(dayDone);
+  var st = getStreak(); var yd = new Date(); yd.setDate(yd.getDate()-1);
+  var ystr = yd.toISOString().split('T')[0];
+  st.count = (st.last===ystr||st.last===today) ? st.count+1 : 1;
+  st.last = today;
+  if (!st.hist) st.hist = [];
+  if (st.hist.indexOf(today)<0) st.hist.push(today);
+  setStreak(st);
+  document.getElementById('streakCount').textContent = st.count;
   renderToday();
+  renderProgress();
+  showCelebration(st.count);
+ }
 }
-init();
+
+function showCelebration(cnt) {
+ var d = document.createElement('div');
+ d.innerHTML = '<div style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center" onclick="this.parentElement.remove()">' +
+  '<div style="background:#fff;border-radius:16px;padding:28px 36px;text-align:center;max-width:270px;box-shadow:0 4px 24px rgba(0,0,0,.2)">' +
+  '<div style="font-size:3rem">🔥</div>' +
+  '<h2 style="color:#e65100;margin:8px 0">'+cnt+' Day Streak!</h2>' +
+  '<p style="color:#555;font-size:.87rem;line-height:1.5">Excellent work! Keep studying daily to crack BPSC 73rd CCE 2027!</p>' +
+  '<button onclick="this.closest(\'div\').parentElement.parentElement.remove()" style="margin-top:14px;padding:9px 22px;background:#1a237e;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;font-size:.95rem">Continue 💪</button>' +
+  '</div></div>';
+ document.body.appendChild(d);
+}
+
+// ── RENDER SCHEDULE ───────────────────────────────────────────────────────────
+function renderSchedule() {
+ var today = new Date(); var dow = today.getDay();
+ var startOfWeek = new Date(today); startOfWeek.setDate(today.getDate()-dow);
+ var dayDone = getDayDone();
+ var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ var html = '<div style="margin-bottom:12px;font-size:1rem;font-weight:800;color:#1a237e;padding-bottom:6px;border-bottom:2px solid #1a237e">📆 This Week\'s Study Plan</div>';
+
+ for (var i=0; i<7; i++) {
+  var d = new Date(startOfWeek); d.setDate(startOfWeek.getDate()+i);
+  var dStr = d.toISOString().split('T')[0];
+  var isToday = dStr===todayStr();
+  var isDone = dayDone.indexOf(dStr)>=0;
+  var sched = WEEK_PLAN[i];
+  var isHol = sched==='holiday'; var isRev = sched==='revision';
+  var cls = 'week-day' + (isToday?' is-today':'') + (isHol?' is-holiday':'') + (isRev?' is-rev':'');
+  html += '<div class="'+cls+'">';
+  html += '<div class="week-day-header">';
+  html += '<strong>'+(isToday?'📍 ':'')+days[i]+'</strong>';
+  html += '<span style="flex:1"></span>';
+  html += '<span style="font-size:.75rem;color:#999">'+d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+'</span>';
+  if (isDone) html += '<span style="color:#2e7d32;font-weight:700;margin-left:6px">✅</span>';
+  if (isHol) html += '<span style="color:#c62828;font-size:.73rem;margin-left:6px;font-weight:600">🏖️ Rest</span>';
+  if (isRev) html += '<span style="color:#e65100;font-size:.73rem;margin-left:6px;font-weight:600">🔄 Revision</span>';
+  html += '</div>';
+  if (!isHol && !isRev) {
+   html += '<div class="week-day-subs">';
+   sched.forEach(function(sk){ html += '<span class="spill" style="background:'+SUB_COLORS[sk]+'">'+S[sk].ico+' '+S[sk].name+'</span>'; });
+   html += '</div>';
+  }
+  html += '</div>';
+ }
+
+ // Phases
+ html += '<br><div style="font-size:1rem;font-weight:800;color:#1a237e;padding-bottom:6px;border-bottom:2px solid #1a237e;margin-bottom:10px">📋 Study Phases Overview</div>';
+ html += '<div class="phase-grid">';
+ var phases = [
+  {bg:'#e8eaf6',bc:'#1a237e',title:'🌱 Phase 1: Foundation (Jun–Sep 2026)',desc:'First complete pass through all subjects. 4 new topics/subject/session. Build base knowledge for Prelims.'},
+  {bg:'#e8f5e9',bc:'#2e7d32',title:'📖 Phase 2: Deep Study (Oct 2026–Feb 2027)',desc:'Detailed study with notes. 3 topics/session. Bihar Special focus. PYQ practice begins.'},
+  {bg:'#fff3e0',bc:'#e65100',title:'🔄 Phase 3: Revision (Mar–Jun 2027)',desc:'Rapid revision of all topics. 5 topics/session. Weekly full mock tests. Target weak areas.'},
+  {bg:'#ffebee',bc:'#c62828',title:'🎯 Phase 4: Final Push (Jul–Sep 2027)',desc:'Daily mock tests, current affairs intensive, final revision sprints. Exam-ready mode!'}
+ ];
+ phases.forEach(function(ph){
+  html += '<div class="phase-item" style="background:'+ph.bg+';border-left-color:'+ph.bc+'"><strong>'+ph.title+'</strong><br><span style="font-size:.81rem;color:#555">'+ph.desc+'</span></div>';
+ });
+ html += '</div>';
+
+ // Rotation table
+ html += '<div class="card"><div class="card-header">📅 Weekly Rotation Table</div><div class="card-body">';
+ html += '<table class="week-table">';
+ html += '<tr><th>Day</th><th>Subject 1</th><th>Subject 2</th><th>Subject 3</th></tr>';
+ var rows = [
+  ['Monday','🏛️ History','🗺️ Geography','⚖️ Polity'],
+  ['Tuesday','💰 Economy','🔬 Science','🌾 Bihar Special'],
+  ['Wednesday','🌿 Environment','📝 Hindi','📰 Current Affairs'],
+  ['Thursday','🏛️ History','💰 Economy','🌾 Bihar Special'],
+  ['Friday','🗺️ Geography','⚖️ Polity','🔬 Science'],
+ ];
+ rows.forEach(function(r){ html += '<tr><td><strong>'+r[0]+'</strong></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'; });
+ html += '<tr style="background:#fff3e0"><td><strong>Saturday</strong></td><td colspan="3" style="color:#e65100;font-weight:600">🔄 Revision Day — Revise all week\'s topics, attempt MCQs</td></tr>';
+ html += '<tr style="background:#ffebee"><td><strong>Sunday</strong></td><td colspan="3" style="color:#c62828;font-weight:600">🏖️ Rest Day — Complete recharge, no new topics</td></tr>';
+ html += '</table></div></div>';
+ document.getElementById('schedule-content').innerHTML = html;
+}
+
+// ── RENDER SUBJECTS ───────────────────────────────────────────────────────────
+function renderSubjects() {
+ var html = '<div class="info-box">📌 Click any subject to expand chapters & topics. Check ✅ topics as you complete them.</div>';
+ Object.keys(S).forEach(function(sk) {
+  var s = S[sk]; var sp = subProg(sk); var p = getProg();
+  html += '<div class="card subj-card">';
+  html += '<div class="subj-card-head" onclick="toggleSubj(\''+sk+'\')">';
+  html += '<span class="s-ico">'+s.ico+'</span>';
+  html += '<div class="s-info">';
+  html += '<div class="s-name">'+s.name+'</div>';
+  html += '<div class="s-count">'+sp.done+' / '+sp.total+' topics completed</div>';
+  html += '<div class="s-bar"><div class="s-bar-fill" style="width:'+sp.pct+'%;background:'+s.col+'"></div></div>';
+  html += '</div>';
+  html += ibadge(s);
+  html += '<span id="sarr-'+sk+'" style="margin-left:8px;color:#aaa;font-size:1rem;transition:.2s">▼</span>';
+  html += '</div>';
+  html += '<div class="s-expand" id="sexp-'+sk+'">';
+  s.chapters.forEach(function(ch) {
+   var chDone = ch.topics.filter(function(t){ return p[t.id]; }).length;
+   html += '<div class="ch-block">';
+   html += '<div class="ch-title">📖 '+ch.name+' <span class="ch-prog">'+chDone+'/'+ch.topics.length+'</span></div>';
+   ch.topics.forEach(function(t) {
+    var done = p[t.id] ? true : false;
+    html += '<div class="topic-row'+(done?' done':'')+'" id="sr-'+t.id+'">';
+    html += '<input type="checkbox" id="scb-'+t.id+'" '+(done?'checked':'')+' onchange="toggleS(\''+t.id+'\',\''+sk+'\')">';
+    html += '<label for="scb-'+t.id+'">'+t.n+(t.k?'<span class="keytag">KEY</span>':'')+'</label>';
+    html += '</div>';
+   });
+   html += '</div>';
+  });
+  html += '</div></div>';
+ });
+ document.getElementById('subjects-content').innerHTML = html;
+}
+
+function toggleSubj(sk) {
+ var exp = document.getElementById('sexp-'+sk);
+ var arr = document.getElementById('sarr-'+sk);
+ if (exp.classList.contains('open')) { exp.classList.remove('open'); arr.textContent='▼'; }
+ else { exp.classList.add('open'); arr.textContent='▲'; }
+}
+
+function toggleS(id, sk) {
+ var p = getProg(); p[id] = !p[id]; setProg(p);
+ var sr = document.getElementById('sr-'+id); if (sr) sr.className='topic-row'+(p[id]?' done':'');
+ var scb = document.getElementById('scb-'+id); if (scb) scb.checked=!!p[id];
+ var tr = document.getElementById('tr-'+id); if (tr) tr.className='topic-row'+(p[id]?' done':'');
+ var cb = document.getElementById('cb-'+id); if (cb) cb.checked=!!p[id];
+ renderProgress();
+}
+
+// ── RENDER PROGRESS ───────────────────────────────────────────────────────────
+function renderProgress() {
+ var ov = overallProg(); var st = getStreak(); var dd = getDayDone(); var dl = daysLeft();
+ var r=54, circ=2*Math.PI*r, off=circ-(ov.pct/100)*circ;
+
+ var html = '';
+ // stats grid
+ html += '<div class="stat-grid">';
+ html += '<div class="card stat-card"><div class="stat-num">'+st.count+'</div><div class="stat-label">🔥 Day Streak</div></div>';
+ html += '<div class="card stat-card"><div class="stat-num">'+dl+'</div><div class="stat-label">📅 Days to Exam</div></div>';
+ html += '<div class="card stat-card"><div class="stat-num">'+ov.done+'</div><div class="stat-label">✅ Topics Done</div></div>';
+ html += '<div class="card stat-card"><div class="stat-num">'+(ov.total-ov.done)+'</div><div class="stat-label">📚 Topics Left</div></div>';
+ html += '</div>';
+
+ // ring
+ html += '<div class="card"><div class="card-header">📊 Overall Progress</div><div class="card-body">';
+ html += '<div class="ring-wrap">';
+ html += '<div class="ring-cont">';
+ html += '<svg class="ring-svg" width="120" height="120" viewBox="0 0 120 120">';
+ html += '<circle class="ring-bg" cx="60" cy="60" r="'+r+'"/>';
+ html += '<circle class="ring-fill" cx="60" cy="60" r="'+r+'" stroke-dasharray="'+circ+'" stroke-dashoffset="'+off+'"/>';
+ html += '</svg>';
+ html += '<div class="ring-txt"><div class="ring-pct">'+ov.pct+'%</div><div class="ring-lbl">Complete</div></div>';
+ html += '</div>';
+ html += '<div style="flex:1;min-width:150px">';
+ html += '<p style="font-size:.84rem;color:#555;margin-bottom:7px">📖 <strong>'+ov.done+'</strong> of <strong>'+ov.total+'</strong> topics done</p>';
+ html += '<p style="font-size:.84rem;color:#555;margin-bottom:7px">📅 Study days: <strong>'+dd.length+'</strong></p>';
+ html += '<p style="font-size:.84rem;color:#555;margin-bottom:7px">🎯 Target: <strong>Sep 28, 2027</strong></p>';
+ html += '<p style="font-size:.84rem;color:#555">⏳ Days left: <strong>'+dl+'</strong></p>';
+ html += '</div></div></div></div>';
+
+ // subject progress
+ html += '<div class="card"><div class="card-header">📚 Subject-wise Progress</div><div class="card-body">';
+ Object.keys(S).forEach(function(sk) {
+  var s=S[sk]; var sp=subProg(sk);
+  html += '<div class="sp-row">';
+  html += '<span class="sp-ico">'+s.ico+'</span>';
+  html += '<span class="sp-name">'+s.name+'</span>';
+  html += '<div class="sp-bar"><div class="sp-bar-fill" style="width:'+sp.pct+'%;background:'+s.col+'"></div></div>';
+  html += '<span class="sp-pct">'+sp.pct+'%</span>';
+  html += '</div>';
+ });
+ html += '</div></div>';
+
+ // heatmap
+ var calDays = [];
+ for (var i=55;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); calDays.push(d.toISOString().split('T')[0]); }
+ html += '<div class="card"><div class="card-header">🔥 Study Streak — Last 8 Weeks</div><div class="card-body">';
+ html += '<div class="heatmap-labels"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>';
+ html += '<div class="heatmap">';
+ calDays.forEach(function(ds){ html += '<div class="hcell'+(dd.indexOf(ds)>=0?' studied':'')+(ds===todayStr()?' today-cell':'')+'" title="'+ds+'"></div>'; });
+ html += '</div>';
+ html += '<div style="display:flex;gap:10px;margin-top:7px;font-size:.71rem;color:#888;align-items:center">';
+ html += '<div style="display:flex;align-items:center;gap:3px"><div style="width:11px;height:11px;background:#e0e0e0;border-radius:2px"></div> Not studied</div>';
+ html += '<div style="display:flex;align-items:center;gap:3px"><div style="width:11px;height:11px;background:#00897b;border-radius:2px"></div> Studied</div>';
+ html += '<div style="display:flex;align-items:center;gap:3px"><div style="width:11px;height:11px;background:#ff6f00;border-radius:2px"></div> Today</div>';
+ html += '</div></div></div>';
+
+ // milestones
+ html += '<div class="card"><div class="card-header">🏆 Milestones</div><div class="card-body">';
+ var miles = [
+  {pct:10,label:'Foundation Started',ico:'🌱'},
+  {pct:25,label:'One Quarter Done',ico:'🌿'},
+  {pct:50,label:'Halfway There!',ico:'⭐'},
+  {pct:75,label:'Three Quarters Done',ico:'🏅'},
+  {pct:90,label:'Almost There!',ico:'🔥'},
+  {pct:100,label:'Full Syllabus Covered!',ico:'🏆'}
+ ];
+ miles.forEach(function(m){
+  var ul = ov.pct >= m.pct;
+  html += '<div class="milestone-row '+(ul?'unlocked':'locked')+'">';
+  html += '<span style="font-size:1.25rem">'+m.ico+'</span>';
+  html += '<div style="flex:1"><div style="font-weight:600;font-size:.84rem;color:'+(ul?'#2e7d32':'#aaa')+'">'+m.label+'</div>';
+  html += '<div style="font-size:.72rem;color:#888">'+m.pct+'% complete</div></div>';
+  html += '<span>'+(ul?'<span style="color:#2e7d32;font-weight:700">✅</span>':'<span style="color:#ccc">○</span>')+'</span>';
+  html += '</div>';
+ });
+ html += '</div></div>';
+
+ // reset
+ html += '<div class="card"><div class="card-header" style="color:#c62828">⚠️ Reset Progress</div><div class="card-body">';
+ html += '<p style="font-size:.83rem;color:#888;margin-bottom:9px">Clears all progress & streak. Cannot be undone.</p>';
+ html += '<button onclick="doReset()" style="padding:7px 18px;background:#ffebee;color:#c62828;border:1.5px solid #ef9a9a;border-radius:8px;cursor:pointer;font-weight:600">🗑️ Reset All Progress</button>';
+ html += '</div></div>';
+
+ document.getElementById('progress-content').innerHTML = html;
+}
+
+function doReset() {
+ if (confirm('Are you sure? All progress and streak will be permanently deleted!')) {
+  localStorage.removeItem('bp_prog'); localStorage.removeItem('bp_streak'); localStorage.removeItem('bp_days');
+  location.reload();
+ }
+}
+
+// ── TAB NAV ───────────────────────────────────────────────────────────────────
+function showTab(id) {
+ document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+ document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+ document.getElementById('tab-'+id).classList.add('active');
+ var idx = ['today','schedule','subjects','progress'].indexOf(id);
+ document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+ if (id==='today') renderToday();
+ else if (id==='schedule') renderSchedule();
+ else if (id==='subjects') renderSubjects();
+ else if (id==='progress') renderProgress();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+(function(){
+ document.getElementById('daysLeft').textContent = daysLeft();
+ var st = getStreak();
+ document.getElementById('streakCount').textContent = st.count;
+ renderToday();
+})();
 </script>
 </body>
 </html>
