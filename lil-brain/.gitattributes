@@ -1,0 +1,4 @@
+# Windows batch files keep CRLF exactly as stored
+*.bat -text
+*.sh text eol=lf
+*.command text eol=lf

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d5dfc">
+  <meta name="color-scheme" content="light dark">
+  <title>Lil Brain</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">🧠</span>
+      <div>
+        <div class="brand-name">Lil Brain</div>
+        <div class="brand-sub" id="greeting">Hello!</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Main">
+      <button class="tab active" data-tab="home"><span>🏠</span><em>Home</em></button>
+      <button class="tab" data-tab="chat"><span>💬</span><em>Chat</em></button>
+      <button class="tab" data-tab="habits"><span>🔥</span><em>Habits</em></button>
+      <button class="tab" data-tab="settings"><span>⚙️</span><em>Settings</em></button>
+    </nav>
+    <div class="top-right">
+      <div class="clock" id="clock">--:--</div>
+      <button class="level-chip" id="levelChip" data-goto="habits" title="Your level">⭐ Lv 1</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section class="view active" id="view-home">
+      <div class="grid-home">
+        <div class="col">
+          <article class="card hero">
+            <div class="hero-top">
+              <div>
+                <p class="eyebrow" id="nowLine">Right now</p>
+                <h1 class="hero-title">What should I do right now?</h1>
+              </div>
+            </div>
+            <button class="whatnow-btn" id="whatNowBtn">
+              <span class="sparkle">✨</span> What now?
+            </button>
+            <div class="suggestion hidden" id="suggestion" aria-live="polite">
+              <div class="sugg-head">
+                <div class="sugg-emoji" id="sEmoji">🎯</div>
+                <div class="sugg-text">
+                  <h2 id="sTitle">…</h2>
+                  <p id="sDetail"></p>
+                </div>
+              </div>
+              <details class="why">
+                <summary>Why this?</summary>
+                <ul id="sReasons"></ul>
+              </details>
+              <div class="sugg-actions">
+                <button class="btn primary" id="sStart">▶ Start timer</button>
+                <button class="btn ghost" id="sDone">✓ Done</button>
+                <button class="btn ghost" id="sNext">↻ Something else</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>How are you right now?</h3>
+              <button class="link-btn" id="resetState">Reset</button>
+            </div>
+            <p class="muted small">Tap to update — the brain recalculates instantly.</p>
+            <div class="toggles" id="energyToggles" role="group" aria-label="Energy">
+              <button class="toggle" data-energy="high">⚡ High Energy</button>
+              <button class="toggle" data-energy="normal">🙂 Normal</button>
+              <button class="toggle" data-energy="tired">😴 Tired</button>
+            </div>
+            <div class="toggles" id="flagToggles" role="group" aria-label="Situation">
+              <button class="toggle" data-flag="short">⏱️ Got 15 Mins</button>
+              <button class="toggle" data-flag="behind">🏃 Behind Schedule</button>
+              <button class="toggle" data-flag="overwhelmed">🫠 Overwhelmed</button>
+            </div>
+          </article>
+
+          <article class="card nownext" id="nowNext"></article>
+        </div>
+
+        <div class="col">
+          <article class="card timer-card" id="timerCard">
+            <div class="card-head">
+              <h3>Focus timer</h3>
+              <div class="seg" role="tablist">
+                <button class="seg-btn active" data-mode="timer">Timer</button>
+                <button class="seg-btn" data-mode="stopwatch">Stopwatch</button>
+              </div>
+            </div>
+            <div class="timer-label" id="timerLabel">Focus session</div>
+            <div class="ring-wrap">
+              <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="timer-time" id="timerTime">25:00</div>
+                <div class="timer-sub" id="timerSub">ready</div>
+              </div>
+            </div>
+            <div class="bar" aria-hidden="true"><div class="bar-fill" id="barFill"></div></div>
+            <div class="presets" id="presets">
+              <button data-min="5">5m</button>
+              <button data-min="15">15m</button>
+              <button data-min="25">25m</button>
+              <button data-min="50">50m</button>
+              <button data-adjust="-5" title="5 minutes less">−</button>
+              <button data-adjust="5" title="5 minutes more">+</button>
+            </div>
+            <div class="timer-actions">
+              <button class="btn primary big" id="timerStart">▶ Start</button>
+              <button class="btn ghost" id="timerReset">↺ Reset</button>
+              <button class="btn ghost hidden" id="swLog">💾 Log time</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Today's habits</h3>
+              <span class="pill" id="habitCount">0/0</span>
+            </div>
+            <div class="habit-grid" id="homeHabits"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAT ================= -->
+    <section class="view" id="view-chat">
+      <div class="chat-wrap card">
+        <div class="chat-head">
+          <div>
+            <h3>Chat with your Lil Brain</h3>
+            <p class="muted small" id="chatMode">Offline coach</p>
+          </div>
+          <button class="link-btn" id="clearChat">Clear chat</button>
+        </div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="quick-prompts" id="quickPrompts">
+          <button>I'm feeling overwhelmed today</button>
+          <button>What should I do now?</button>
+          <button>Plan my day</button>
+          <button>I'm tired</button>
+          <button>Make my day lighter</button>
+          <button>How are my habits?</button>
+        </div>
+        <form class="chat-input" id="chatForm">
+          <textarea id="chatText" rows="1" placeholder="Tell me how you're doing…" aria-label="Message"></textarea>
+          <button class="btn primary send" type="submit" aria-label="Send">➤</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= HABITS ================= -->
+    <section class="view" id="view-habits">
+      <div class="grid-habits">
+        <article class="card level-card" id="levelCard"></article>
+        <article class="card">
+          <div class="card-head">
+            <h3>Habit streaks</h3>
+            <button class="link-btn" data-goto="settings" data-section="habits">Edit habits</button>
+          </div>
+          <div class="habit-list" id="habitList"></div>
+        </article>
+        <article class="card">
+          <h3>Rewards & badges</h3>
+          <div class="badges" id="badges"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="view" id="view-settings">
+      <div class="settings">
+        <article class="card" id="sec-profile">
+          <h3>🙋 About you</h3>
+          <label>What should I call you?<input id="pName" maxlength="60" placeholder="Your name"></label>
+          <label>Anything I should know about you? <span class="muted">(job, schedule, what motivates you…)</span>
+            <textarea id="pAbout" rows="3" maxlength="1500" placeholder="e.g. I'm a student preparing for exams. I work best in the morning. I get distracted by my phone."></textarea>
+          </label>
+        </article>
+
+        <article class="card" id="sec-goals">
+          <div class="card-head"><h3>🎯 Life goals</h3><button class="btn small" id="addGoal">+ Add goal</button></div>
+          <p class="muted small">Your big goals. The “next step” is what I'll nudge you to do.</p>
+          <div id="goalsEditor" class="editor-list"></div>
+        </article>
+
+        <article class="card" id="sec-routine">
+          <div class="card-head"><h3>🗓️ Master routine</h3>
+            <div class="row-gap">
+              <button class="btn small ghost" id="pasteRoutine">Paste as text</button>
+              <button class="btn small" id="addBlock">+ Add block</button>
+            </div>
+          </div>
+          <p class="muted small">Your ideal day. Leave all days unselected for “every day”. Overnight blocks (like sleep 22:30 → 06:30) work too.</p>
+          <div class="paste-box hidden" id="pasteBox">
+            <textarea id="pasteText" rows="6" placeholder="One per line, like:&#10;07:00-07:30 Morning walk&#10;09:00-12:00 Deep work&#10;22:30-06:30 Sleep"></textarea>
+            <div class="row-gap"><button class="btn small" id="pasteReplace">Replace my routine</button><button class="btn small ghost" id="pasteAppend">Add to my routine</button></div>
+          </div>
+          <div id="routineEditor" class="editor-list"></div>
+        </article>
+
+        <article class="card" id="sec-habits">
+          <div class="card-head"><h3>🔥 Daily habits</h3><button class="btn small" id="addHabit">+ Add habit</button></div>
+          <p class="muted small">Small things you want to do every day. Removing a habit also removes its streak history.</p>
+          <div id="habitsEditor" class="editor-list"></div>
+        </article>
+
+        <article class="card" id="sec-ai">
+          <h3>🤖 AI assistant</h3>
+          <p class="muted small">Choose how your chat companion thinks. The offline coach always works as a backup.</p>
+          <div class="mode-cards" id="modeCards">
+            <label class="mode-card"><input type="radio" name="aimode" value="offline"><span><b>🧠 Offline coach</b><small>Free, private, no setup. Understands common requests.</small></span></label>
+            <label class="mode-card"><input type="radio" name="aimode" value="claude"><span><b>✨ Claude</b><small>Smartest conversations. Needs an Anthropic API key (pay-as-you-go).</small></span></label>
+            <label class="mode-card"><input type="radio" name="aimode" value="ollama"><span><b>🦙 Ollama (local AI)</b><small>Free AI running on your own computer. Needs the Ollama app.</small></span></label>
+          </div>
+          <div class="mode-panel" id="panel-claude">
+            <label>Claude API key
+              <div class="row-gap"><input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-…"><button class="btn small ghost" id="removeKey" type="button">Remove</button></div>
+            </label>
+            <p class="muted small" id="keyStatus"></p>
+            <p class="muted small">Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. It's stored only on this computer (in <code>data/secrets.json</code>) and never shown in the browser again.</p>
+            <label>Model
+              <select id="claudeModel">
+                <option value="claude-opus-5">Claude Opus 5 — smartest (recommended)</option>
+                <option value="claude-sonnet-5">Claude Sonnet 5 — great & cheaper</option>
+                <option value="claude-haiku-4-5">Claude Haiku 4.5 — fastest & cheapest</option>
+              </select>
+            </label>
+            <p class="muted small" id="libStatus"></p>
+          </div>
+          <div class="mode-panel" id="panel-ollama">
+            <label>Ollama address<input id="ollamaUrl" placeholder="http://localhost:11434"></label>
+            <label>Model name<input id="ollamaModel" placeholder="llama3.2"></label>
+            <p class="muted small">Install from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a>, then run <code>ollama pull llama3.2</code> once.</p>
+          </div>
+          <div class="row-gap"><button class="btn small ghost" id="testAi" type="button">Test connection</button><span class="small" id="testResult"></span></div>
+        </article>
+
+        <article class="card" id="sec-prefs">
+          <h3>🎨 Timer & feel</h3>
+          <label>Default focus length (minutes)<input id="focusMinutes" type="number" min="5" max="120" step="5"></label>
+          <label class="check"><input type="checkbox" id="soundOn"> Play a sound when the timer ends</label>
+          <label class="check"><input type="checkbox" id="celebrateOn"> Confetti celebrations</label>
+          <label>Theme
+            <select id="themeSel"><option value="auto">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select>
+          </label>
+        </article>
+
+        <article class="card" id="sec-memory">
+          <h3>💭 Lil brain memories</h3>
+          <p class="muted small">Things I remember about you. Say “remember that …” in chat to add more.</p>
+          <div id="memoryEditor" class="editor-list"></div>
+          <button class="btn small ghost" id="addMemory">+ Add memory</button>
+        </article>
+
+        <article class="card" id="sec-data">
+          <h3>💾 Your data</h3>
+          <p class="muted small">Everything is saved on this computer in the <code>data</code> folder (with automatic daily backups).</p>
+          <div class="row-gap wrap">
+            <a class="btn small ghost" href="/api/export" download>⬇ Download backup</a>
+            <label class="btn small ghost file-btn">⬆ Restore backup<input type="file" id="importFile" accept=".json,application/json"></label>
+            <button class="btn small danger" id="resetAll">Start over</button>
+          </div>
+          <label class="check"><input type="checkbox" id="phoneOn"> 📱 Let my phone connect over Wi-Fi <span class="muted small">(takes effect next time you start Lil Brain)</span></label>
+          <div id="phoneInfo" class="phone-info"></div>
+          <div class="row-gap"><button class="btn small ghost" id="shutdown">⏻ Turn off Lil Brain</button></div>
+        </article>
+      </div>
+      <div class="savebar hidden" id="saveBar">
+        <span>You have unsaved changes</span>
+        <div class="row-gap"><button class="btn small ghost" id="discardBtn">Undo</button><button class="btn small primary" id="saveBtn">Save changes</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <div class="modal hidden" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-card">
+      <div class="modal-emoji">🧠✨</div>
+      <h2 id="welcomeTitle">Hi! I'm your Lil Brain.</h2>
+      <p>I'll remember your goals, routine and habits, and tell you the one best thing to do right now.</p>
+      <label>What should I call you?<input id="welcomeName" maxlength="60" placeholder="Your name"></label>
+      <p class="muted small">I've filled in an example routine, goals and habits so you can see how it works. Change them anytime in <b>Settings</b>.</p>
+      <div class="row-gap wrap">
+        <button class="btn primary" id="welcomeGo">Let's go! 🚀</button>
+        <button class="btn ghost" id="welcomeBlank">Start with a blank slate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
